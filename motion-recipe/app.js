@@ -198,6 +198,10 @@
   const fmtSec = (s) => (s >= 60 ? `${Math.floor(s / 60)}分${s % 60 ? (s % 60) + "秒" : ""}` : `${s}秒`);
   let okItems = [], worldItems = [], galleryFirst = null;
   const baseUrl = location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "");
+  // 作品の動画は動画専用の箱から読む（2026-12-04：この箱が2.7GBで公開が落ちたため。下の10本は直接URLを渡してあるのでこの箱に残した）
+  const MEDIA_BASE = "https://okemonogatari-hash.github.io/share-box-media-1/motion-recipe/gallery/";
+  const LOCAL_VIDEOS = new Set(["ask-oneline.mp4", "ball-principles.mp4", "featured-members-v4.mp4", "from-nothing.mp4", "hitoshizuku.mp4", "kinetic-intro.mp4", "otehon-apple-asobi.mp4", "otehon-retro-game.mp4", "otehon-suiyo-radio.mp4", "seed-to-flower.mp4"]);
+  const videoSrc = (g) => { const n = g.video || g.id + ".mp4"; return LOCAL_VIDEOS.has(n) ? "gallery/" + n : MEDIA_BASE + n; };
 
   const refAspect = (r) => (r && r.aspect ? (String(r.aspect).match(/\d+:\d+/) || [""])[0] : "");
   const refSeconds = (r) => (r && r.seconds ? String(r.seconds) : "");
@@ -246,7 +250,7 @@
     setReference({
       title: it.title,
       by: kind === "ok" ? "おけもん" : it.by,
-      url: kind === "ok" ? baseUrl + "gallery/" + (it.video || it.id + ".mp4") : it.url,
+      url: kind === "ok" ? new URL(videoSrc(it), baseUrl).href : it.url,
       traits: it.traits || [], technique_ids: it.technique_ids || [], moods: it.moods || [],
       sound: it.sound, aspect: it.aspect,
       seconds: sec >= 5 && sec <= 60 ? sec : null, // 1分を超える世界のお手本は、長さを引き継がない
@@ -531,7 +535,7 @@
     const v = $("modal-video");
     v.muted = false;
     v.style.aspectRatio = /^\d+:\d+$/.test(g.aspect || "") ? g.aspect.replace(":", " / ") : "16 / 9"; // 読み込む前から形を取っておく（ガタつかない）
-    v.src = "gallery/" + (g.video || g.id + ".mp4");
+    v.src = videoSrc(g);
     v.poster = "gallery/" + (g.poster || g.id + ".jpg");
     const desc = (g.hitokoto || g.desc || "") + (g.bumps ? `\n\nうまくいかなかった所：${g.bumps}` : "");
     $("modal-text").innerHTML = `<p class="modal-title" id="modal-title">${esc(g.title)}</p>${desc ? `<details class="modal-more"${matchMedia("(min-width: 760px)").matches ? " open" : ""}><summary>解説を読む</summary><p>${esc(desc)}</p></details>` : ""}`;
@@ -577,7 +581,7 @@
     $("cmp-world").dataset.wi = String(wi);
     const v = $("cmp-video");
     v.muted = true;
-    v.src = "gallery/" + (g.video || g.id + ".mp4");
+    v.src = videoSrc(g);
     v.poster = "gallery/" + (g.poster || g.id + ".jpg");
     $("cmp").hidden = false;
     $("cmp-close").focus({ preventScroll: true });

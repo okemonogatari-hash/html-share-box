@@ -12,7 +12,7 @@
 </head><body><header>AI初心者サポートチャット　／　動画づくりの実験</header>
 <main><h1>カピバラが<em>飛ぶ</em>まで。</h1>
 <p class="lede">「この飛行機、カピバラに変えたらどうなる？」から始まった25秒の動画です。最初の作品を見て、気になったところをAIに3回伝えました。そのたびに何が変わったか、見比べてみてください😊</p>
-<div class="cinema" id="movie"><video id="film" controls playsinline preload="none" poster="d.jpg" src="d.mp4" aria-label="D 完成版のカピバラ動画"></video><div class="side"><div class="tabs" aria-label="見たい動画を選ぶ"><button data-id="a" aria-pressed="false">A</button><button data-id="b" aria-pressed="false">B</button><button data-id="c" aria-pressed="false">C</button><button data-id="d" aria-pressed="true">D</button></div><small id="step">D ／ 完成版</small><h2 id="title">カピバラがひと蹴り</h2><p id="desc">9〜12秒に注目。左右の足を交互に動かして、顔が近づくと一度まばたきします。</p></div></div>
+<div class="cinema" id="movie"><video id="film" controls playsinline preload="none" poster="d.jpg" src="https://okemonogatari-hash.github.io/share-box-media-4/capybara-flight-notes/d.mp4" aria-label="D 完成版のカピバラ動画"></video><div class="side"><div class="tabs" aria-label="見たい動画を選ぶ"><button data-id="a" aria-pressed="false">A</button><button data-id="b" aria-pressed="false">B</button><button data-id="c" aria-pressed="false">C</button><button data-id="d" aria-pressed="true">D</button></div><small id="step">D ／ 完成版</small><h2 id="title">カピバラがひと蹴り</h2><p id="desc">9〜12秒に注目。左右の足を交互に動かして、顔が近づくと一度まばたきします。</p></div></div>
 <p class="hint">▶ で完成版を再生。A・B・C・Dを押すと、同じ秒数の別の版に切り替わります。Aは無音です。</p>
 <section><h2 class="sectionTitle">AIに、こんなふうにお願いしました</h2><p>実際のやり取りを、短い言葉にまとめました。4枚の写真はどれも10秒の場面です。</p>
 <div class="cards">
@@ -28,6 +28,6 @@ const info={a:['A ／ 初版','主役をカピバラに','湖の白い筋と、�
 const film=document.getElementById('film');let selected='d',pending=null,request=0;
 function show(id,at){const target=at??pending?.time??film.currentTime??0;const resume=at!==undefined?false:(pending?.resume??(!film.paused&&!film.ended));const ticket=++request;pending={time:target,resume};selected=id;
 document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));['step','title','desc'].forEach((key,i)=>document.getElementById(key).textContent=info[id][i]);film.setAttribute('aria-label',info[id][0]+'の動画');film.pause();film.poster=id+'.jpg';
-film.onloadedmetadata=()=>{if(ticket!==request)return;film.currentTime=Math.min(target,Math.max(0,film.duration-.04));pending=null;if(resume)film.play().catch(()=>{});};film.src=id+'.mp4';film.preload='auto';film.load();}
+film.onloadedmetadata=()=>{if(ticket!==request)return;film.currentTime=Math.min(target,Math.max(0,film.duration-.04));pending=null;if(resume)film.play().catch(()=>{});};film.src='https://okemonogatari-hash.github.io/share-box-media-4/capybara-flight-notes/'+id+'.mp4';film.preload='auto';film.load();}
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(selected!==b.dataset.id)show(b.dataset.id)});document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{show(b.dataset.at,10);document.getElementById('movie').scrollIntoView({block:'start'})});
 </script></body></html>
