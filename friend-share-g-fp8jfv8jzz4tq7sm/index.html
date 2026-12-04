@@ -56,10 +56,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--sub);font-weight:700}
 .prompt{position:relative}
-.prompt pre{white-space:pre-wrap;font-size:14px;max-height:none}
+.prompt pre{white-space:pre-wrap;font-size:14px;max-height:none;padding-top:58px}
 .copy{position:absolute;top:10px;right:10px;font:700 14px "Zen Kaku Gothic New",sans-serif;border:0;border-radius:8px;background:var(--blue);color:#fff;padding:8px 14px;min-height:40px;cursor:pointer}
 .copy:active{transform:translateY(1px)}
 .gray{background:#f7f8fb}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.case{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+.case h3{font-size:18px;margin-bottom:10px}
+.case dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.case dt{font-weight:700;color:var(--sub)}
+.case dd{margin:0}
+.case dt:nth-of-type(3){color:var(--green)}
+.case dt:nth-of-type(4){color:var(--blue)}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.case dl{grid-template-columns:minmax(0,1fr)}.case dt{margin-top:6px}}
 footer{font-size:13px;color:var(--sub)}
 .src{font-size:14px;color:var(--sub);margin-top:14px}
 .src a{color:var(--blue)}
@@ -176,6 +186,14 @@ footer{font-size:13px;color:var(--sub)}
  </div>
 </section>
 
+<section class="band" id="trouble">
+ <div class="wrap">
+  <h2>実際にこけた所と、どう抜けたか</h2>
+  <p>この手順で1か月半、パスワード約950件を整理した中で、実際に止まった所です。Macで起きた物もありますが、EdgeとWindowsでも同じ形で起きます。</p>
+  <div class="cases"><article class="case"><h3>ブラウザ内蔵の候補が出続ける</h3><dl><dt>起きたこと</dt><dd>Edge（Chrome）の「保存を提案」をオフにしたのに、パスワード欄で1Passwordとブラウザの候補が両方出る。</dd><dt>なぜ</dt><dd>オフにしても、ブラウザに保存済みのパスワードが残っている限り候補は出続けます。</dd><dt>こう抜けた</dt><dd>ブラウザの保存一覧と1Passwordを「サイト＋ユーザー名」で照らし合わせ、1Passwordに揃っているのを確かめてから、ブラウザ側を削除。</dd><dt>次から</dt><dd>ブラウザの「すべて削除」はパスキーも一緒に消えます。押すのは本人、照合の後で。</dd></dl></article><article class="case"><h3>勝手に別のパスワードが入る</h3><dl><dt>起きたこと</dt><dd>銀行の「新しいパスワード」欄をクリックしたら、1Passwordが32字の別の値を作って入れてしまった。</dd><dt>なぜ</dt><dd>新しいパスワード欄を見ると、1Passwordが「作りますか？」の窓を出し、その窓がフォーカスを取ります。</dd><dt>こう抜けた</dt><dd>入った値を消し、窓が出たら Esc で閉じてから、正本の値をクリップボードから貼る。</dd><dt>次から</dt><dd>変更が終わったら、貼った値が正本と同じかを確かめてからクリップボードを空にする。</dd></dl></article><article class="case"><h3>新しいパスワード欄が空のまま</h3><dl><dt>起きたこと</dt><dd>自動入力をしたのに「新しいパスワード」「確認」の欄に何も入らない。</dd><dt>なぜ</dt><dd>この種類の欄には自動入力が入らないことが多いです。</dd><dt>こう抜けた</dt><dd>このページのクリップボード方式で貼る。</dd><dt>次から</dt><dd>最初からクリップボード方式で進めると早いです。</dd></dl></article><article class="case"><h3>IDとパスワードが2画面に分かれている</h3><dl><dt>起きたこと</dt><dd>1画面目がID、2画面目がパスワードのログインで、自動入力が入らない／隠れた欄に入る。</dd><dt>なぜ</dt><dd>ページに最初から2つの欄があり、隠れている方に値が入ることがあります。</dd><dt>こう抜けた</dt><dd>1枚でIDとパスワードが両方見える古いログイン画面を探して使う。だめなら、IDは手で入れ、パスワードはクリップボード方式。</dd><dt>次から</dt><dd>1Passwordの公式「2画面のログインを保存する」手順で保存し直すと出やすくなります。</dd></dl></article><article class="case"><h3>別アカウントの値が入る</h3><dl><dt>起きたこと</dt><dd>同じサイトの項目がいくつもあり、AIの自動入力で別アカウントのパスワードが入った。</dd><dt>なぜ</dt><dd>「おすすめ」の一番上が、入りたいアカウントとは限りません。</dd><dt>こう抜けた</dt><dd>そのサイトは「（正本）」と名前をつけた1件だけ残し、古い項目はアーカイブ。AIには項目名で指名して頼む。</dd><dt>次から</dt><dd>「正本は1サービス1件」にしておくと、人もAIも迷いません。</dd></dl></article><article class="case"><h3>もう変えたのに「危ない」に出る</h3><dl><dt>起きたこと</dt><dd>パスワードの点検一覧で、2日前に変えたサービスが一番上に出た。</dd><dt>なぜ</dt><dd>「漏えい事件があった」という印は、変えたかどうかを見ずに付きます。</dd><dt>こう抜けた</dt><dd>名前の「（正本）」と、変えた日の記録で済みを確かめてから次を選ぶ。</dd><dt>次から</dt><dd>変えたら、項目名に「（正本）」をつけ、どこかに1行メモを残す。</dd></dl></article><article class="case"><h3>パスキーの登録がすぐ失敗する</h3><dl><dt>起きたこと</dt><dd>AIが「パスキーを追加」を押すと、すぐ「登録に失敗しました」になる。</dd><dt>なぜ</dt><dd>パスキーは、画面のいちばん手前にあるページでしか作れません。AIが裏のタブで押していました。</dd><dt>こう抜けた</dt><dd>そのタブを手前に出してから押し直す。最後の「パスキーを保存」の窓はOS側の窓なので、本人が押す。</dd><dt>次から</dt><dd>保存先は、新規ではなく既存の正本を選ぶ。</dd></dl></article><article class="case"><h3>パスキーの確認がループする</h3><dl><dt>起きたこと</dt><dd>Googleの本人確認で、パスキー→1Password→また最初へ、とぐるぐる回る。</dd><dt>なぜ</dt><dd>パスキーが元はApple（やWindows Hello）にあり、受付係だけを1Passwordに替えたため。自動入力の担当を替えても、過去のパスキーは自動では引っ越しません。</dd><dt>こう抜けた</dt><dd>端末の認証（顔・指紋・PIN）をもう一度試したら通った。ほかに、画面の「別の方法を試す」でパスワードや通知を選ぶ道もあります。</dd><dt>次から</dt><dd>古いパスキーは、1Passwordで実際にログインできるのを確かめるまで消さない。</dd></dl></article><article class="case"><h3>パスキーが別サービスの項目に入る</h3><dl><dt>起きたこと</dt><dd>Facebookのパスキーを作ったら、Instagramの項目に入った。</dd><dt>なぜ</dt><dd>Facebook・Instagramは1つのアカウントになっていて、設定画面の住所がinstagram側でした。</dd><dt>こう抜けた</dt><dd>その項目を「Meta（Facebook・Instagram）（正本）」に名前を変えてまとめた。</dd><dt>次から</dt><dd>作る前に、保存したい項目のWebサイト欄にその画面の住所を足しておく。</dd></dl></article><article class="case"><h3>欄のアイコンから候補が出ない</h3><dl><dt>起きたこと</dt><dd>パスワード欄の1Passwordアイコンを押しても、保存済みのログインが出ない。</dd><dt>なぜ</dt><dd>サイトの作りによって起きます（原因の公式説明は見つからず）。</dd><dt>こう抜けた</dt><dd>ブラウザのツールバーの1Passwordボタンから選ぶと入った。</dd><dt>次から</dt><dd>それでもだめなら、サイト名と拡張の版を添えて1Passwordに問い合わせ。</dd></dl></article><article class="case"><h3>許可の窓が時間切れ</h3><dl><dt>起きたこと</dt><dd>AIが op で一覧を読もうとしたら「authorization timeout」で止まった。</dd><dt>なぜ</dt><dd>本人がPCの前にいなくて、許可（顔・指紋・PIN）を押せなかった。</dd><dt>こう抜けた</dt><dd>「今から許可が出ます」と声をかけてから、もう一度動かす。</dd><dt>次から</dt><dd>点検やまとめ作業は、本人がいる時間に回す。</dd></dl></article><article class="case"><h3>自分だけでやる時も遠回りしていた</h3><dl><dt>起きたこと</dt><dd>AIとやる時の「アプリで作る→コピー→貼る」を、自分でやる時もしていた。</dd><dt>なぜ</dt><dd>AIはサイトに直接打ち込まない決まりなので遠回りしていただけ。</dd><dt>こう抜けた</dt><dd>自分でやる時は、新しいパスワード欄で拡張の「Use Suggested Password」を押し、出てきた「ログインを更新」でUpdate。</dd><dt>次から</dt><dd>AIとやる時はクリップボード方式、自分でやる時は拡張の提案、と分ける。</dd></dl></article></div>
+ </div>
+</section>
+
 <section class="band gray">
  <div class="wrap">
   <h2>自分のPCのAIに渡す頼み文</h2>
@@ -186,7 +204,7 @@ footer{font-size:13px;color:var(--sub)}
 
 決まり
 - パスワードの値は、画面・チャット・ファイル・ログのどこにも表示しない。値を読むのは op のコマンドの中だけ。
-- 1Passwordのアプリは前に出さず、op（1Password CLI）で裏で操作する。許可（Touch ID）が出る前に一言教えて。
+- 1Passwordのアプリは前に出さず、op（1Password CLI）で裏で操作する。許可（Windows Hello）が出る前に一言教えて。
 - 既存の項目は書き換えない。新しい項目「サイト名（正本）」を op item create --generate-password='20,letters,digits' で作る。
 - 始める前に、Windowsの「クリップボードの履歴」がオフか私に確かめてもらって。
 - 新しい値は Set-Clipboard -Value (op read "op://Personal/<ID>/password").Trim() でクリップボードに入れる。Edgeの「新しいパスワード」と「確認」の欄には私が Ctrl+V で貼るので、入れたら「貼って」と言って。
