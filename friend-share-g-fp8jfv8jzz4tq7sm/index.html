@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>1Password×AI 作業フロー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE 勉強会で画面共有する、手順の見取り図
+   IDEA 1Passwordの金庫から、値が「見えないまま」クリップボードを通ってサイトへ届く配管図
+   PICTURE 金庫→クリップボード→サイトの欄→空にする の4駅の路線図
+   COLOUR 白地・墨・1Passwordの青 #1a6cf0・空にする所だけ朱 #ff5a36
+   TYPE Zen Kaku Gothic New 900 + 同500、コマンドは JetBrains Mono
+   LAYOUT 上に題と一言、その下に路線図を全幅、以下は手順の帯 */
+:root{color-scheme:light;--bg:#ffffff;--ink:#14171f;--sub:#555b68;--line:#e3e6ee;--blue:#1a6cf0;--blue-soft:#e8f0ff;--red:#ff5a36;--red-soft:#ffece7;--green:#0d9b6a;--code:#f4f6fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;font-weight:900}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px;font-weight:900}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--sub);max-width:46em}
+.top{background:var(--blue-soft)}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:46px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 0 72%,var(--red) 72% 100%)}
+.st{position:relative;text-align:center;padding:0 6px}
+.dot{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:#fff;border:8px solid var(--blue);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--blue);position:relative;z-index:1}
+.st:last-child .dot{border-color:var(--red);color:var(--red)}
+.st b{display:block;font-size:17px}
+.st span{display:block;font-size:14px;color:var(--sub);line-height:1.5}
+.eye{display:inline-block;margin-top:6px;font-size:13px;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+.card.me{border-top:6px solid var(--red)}
+.card.ai{border-top:6px solid var(--blue)}
+.card.op{border-top:6px solid var(--green)}
+.card ul{margin:6px 0 0;padding-left:1.2em}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps>li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+.steps>li.red::before{background:var(--red)}
+.who{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.who.ai{background:var(--blue-soft);color:var(--blue)}
+.who.me{background:var(--red-soft);color:#c23a17}
+pre{margin:8px 0 0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}
+.os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.os h3{font-size:15px;color:var(--sub);margin-top:10px}
+.warn{background:var(--red-soft);border-radius:14px;padding:18px 20px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:700}
+.prompt{position:relative}
+.prompt pre{white-space:pre-wrap;font-size:14px;max-height:none}
+.copy{position:absolute;top:10px;right:10px;font:700 14px "Zen Kaku Gothic New",sans-serif;border:0;border-radius:8px;background:var(--blue);color:#fff;padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+.gray{background:#f7f8fb}
+footer{font-size:13px;color:var(--sub)}
+.src{font-size:14px;color:var(--sub);margin-top:14px}
+.src a{color:var(--blue)}
+@media(max-width:760px){.roles{grid-template-columns:minmax(0,1fr)}.os{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before{left:45px;right:auto;top:20px;bottom:20px;width:8px;height:auto;background:linear-gradient(180deg,var(--blue) 0 72%,var(--red) 72% 100%)}.st{display:grid;grid-template-columns:98px minmax(0,1fr);text-align:left;align-items:center}.dot{margin:0}.steps>li{grid-template-columns:44px minmax(0,1fr);gap:12px}.steps>li::before{width:40px;height:40px;font-size:17px}}
+</style>
+</head>
+<body>
+
+<section class="band top">
+ <div class="wrap">
+  <h1>1Password×AIの作業フロー<br>（クリップボード方式）</h1>
+  <p class="lead">パスワードの値を、AIにも画面にも一度も見せずに「作る→貼る→片づける」までを回す手順です。人が読んでも、自分のPCのAI（Claude Code など）に渡しても同じように動けるように書いています。<b>Windows＋Edge</b>の方は、下の「Windows＋Edgeの注意」を先に読んでください。</p>
+  <div class="route" aria-label="値の通り道">
+   <div class="st"><div class="dot">1</div><div><b>金庫で作る</b><span>1Passwordで新しいパスワードを生成して保存</span><em class="eye">値：誰も見ない</em></div></div>
+   <div class="st"><div class="dot">2</div><div><b>クリップボードへ</b><span><code>op read</code> の結果を表示せずにそのままコピー</span><em class="eye">値：画面に出さない</em></div></div>
+   <div class="st"><div class="dot">3</div><div><b>サイトの欄に貼る</b><span>⌘V（Ctrl+V）。長さが合っているかだけ確かめる</span><em class="eye">値：欄の中だけ</em></div></div>
+   <div class="st"><div class="dot">4</div><div><b>すぐ空にする</b><span>貼り終えたらクリップボードを空に</span><em class="eye">値：残さない</em></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>だれが何をするか</h2>
+  <div class="roles">
+   <div class="card me"><h3>本人</h3><ul><li>「このサイトを変えて」と頼む</li><li>Touch ID・1Passwordの許可を押す</li><li>大事なアカウントの<b>確定ボタン</b>を押す</li></ul></div>
+   <div class="card ai"><h3>AI</h3><ul><li>正本を作り、クリップボードに入れる</li><li>欄に貼り、長さの一致だけ確かめる</li><li>古い項目のアーカイブと記録</li></ul></div>
+   <div class="card op"><h3>1Password</h3><ul><li>値を持っている唯一の場所</li><li>アプリは前に出さず、裏で<code>op</code>（CLI）が動く</li><li>古い項目はアーカイブ（あとで戻せる）</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band gray">
+ <div class="wrap">
+  <h2>最初に1回だけの準備</h2>
+  <ol class="steps">
+   <li><div><h3>1Password CLI（<code>op</code>）を入れる</h3><p>入れたら、ターミナルを一度閉じて開き直してから <code>op --version</code> で番号が出るか確かめます。</p>
+    <div class="os"><div><h3>Windows（PowerShell）</h3><pre>winget install 1password-cli</pre></div><div><h3>Mac</h3><pre>brew install 1password-cli</pre></div></div></div></li>
+   <li><div><h3>アプリとCLIをつなぐ</h3><p>1Passwordアプリを開いてロックを解除 → アプリの設定で <b>Windows Hello</b>（MacはTouch ID）をオン → 「設定 → 開発者」の <b>「1Password CLIと連携」</b>（Integrate with 1Password CLI）をオン。以後、<code>op</code> を使う時は顔・指紋・PINで許可するだけになります。</p></div></li>
+   <li><div><h3>つながったか確かめる</h3><pre>op vault list</pre><p>保管庫の名前（Personal など）が出ればOK。許可の窓が出たら本人が押します。</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="windows">
+ <div class="wrap">
+  <h2>Windows＋Edgeの注意</h2>
+  <div class="tbl"><table>
+   <thead><tr><th>どこ</th><th>気をつけること</th><th>やり方</th></tr></thead>
+   <tbody>
+    <tr><td>クリップボードの履歴</td><td>Windowsは Win+V の履歴に、コピーした物が最大25件残ります。「デバイス間で同期」がオンだと別の端末にも送られます</td><td>作業の前に「設定 → システム → クリップボード」で <b>クリップボードの履歴</b> と <b>デバイス間で共有</b> をオフ。オンのまま貼ってしまったら Win+V →「すべてクリア」</td></tr>
+    <tr><td>Edge のパスワード保存</td><td>Edgeと1Passwordの両方が「保存しますか？」を出して、古い値がEdgeに残りがち</td><td>Edgeの保存済みパスワードを1Passwordへ取り込んでから、Edge側から削除。1Password拡張の「Settings → General」で <b>Make 1Password the default password manager in this browser</b> をオン</td></tr>
+    <tr><td>1Passwordの拡張機能</td><td>Edgeには Chrome版ではなく Edge アドオンの1Passwordを入れる</td><td>Edgeの「拡張機能 → Microsoft Edge アドオン」で「1Password」を入れ、デスクトップアプリとつなぐ</td></tr>
+    <tr><td>Windows Hello</td><td>Windowsに顔・指紋・PINを設定していないと、CLI連携の許可が出せません</td><td>先に「設定 → アカウント → サインイン オプション」でPINなどを設定</td></tr>
+    <tr><td>AIが使うシェル</td><td>Windows版Claude Codeは、Git Bash があればBash、無ければPowerShellで動きます。コマンドの形が違います</td><td>頼み文の最初に「PowerShellの形で」と書く（下の頼み文に入れてあります）</td></tr>
+    <tr><td>WSL</td><td>WSL（Linux側）に入れた op はアプリ連携が使えません</td><td>Windows側に入れた op を使う</td></tr>
+    <tr><td>AIがEdgeを操作できない時</td><td>AIのブラウザ操作がEdgeに対応していない環境があります</td><td>「本人に貼ってもらう時」の流れで進める。AIはクリップボードに入れて空にする係</td></tr>
+   </tbody>
+  </table></div>
+  <p class="src">出典：<a href="https://www.1password.dev/cli/get-started">1Password CLI はじめかた（公式）</a>／<a href="https://support.1password.com/disable-browser-password-manager/">ブラウザ内蔵のパスワードマネージャーをオフにする（1Password公式）</a>／<a href="https://support.1password.com/import-edge/">Edgeから取り込む（1Password公式）</a>／<a href="https://learn.microsoft.com/windows/win32/dataxchg/clipboard-formats">クリップボードの形式と履歴（Microsoft）</a>／<a href="https://code.claude.com/docs/en/setup">Claude Code のセットアップ（Windows）</a></p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>パスワードを変える時の流れ</h2>
+  <ol class="steps">
+   <li><div><h3>新しい「正本」を作る<span class="who ai">AI</span></h3><p>古い項目は書き換えず、新しい項目を1件作ります。出力は項目IDだけ見ます。</p>
+    <pre>op item create --category login --vault Personal \
+  --title "サービス名（正本）" --url https://example.com \
+  --generate-password='20,letters,digits' \
+  "username=ログインに使うメール"</pre>
+    <p>記号が使えないサイトがあります（Googleで弾かれた例あり）。迷ったら英数字20文字。</p></div></li>
+   <li><div><h3>サイトの「パスワード変更」画面を開く<span class="who ai">AI</span></h3><p>今のパスワードを聞かれたら、1Passwordの自動入力で今の項目を入れます。同じサイトに項目がいくつもある時は、項目名で指定します。</p></div></li>
+   <li><div><h3>新しい値をクリップボードへ<span class="who ai">AI</span></h3><p>画面には何も表示されません。<code>&lt;ID&gt;</code> は1で作った項目のIDです。Windowsは先に「クリップボードの履歴」をオフにしておきます（下の注意を参照）。</p>
+    <div class="os"><div><h3>Windows（PowerShell）</h3><pre>Set-Clipboard -Value (op read "op://Personal/&lt;ID&gt;/password").Trim()</pre></div><div><h3>Mac</h3><pre>op read "op://Personal/&lt;ID&gt;/password" | tr -d '\n' | pbcopy</pre></div></div>
+    <p>欄の名前は英字のID（<code>password</code> など）で書きます。日本語の欄名だと読めません。</p></div></li>
+   <li><div><h3>「新しいパスワード」と「確認」の欄に貼る<span class="who ai">AI</span><span class="who me">または本人</span></h3><p>欄をクリックして ⌘V（Ctrl+V）を2回。新しいパスワードの欄には自動入力が入らないことが多いので、ここは貼り付けが確実です。AIは「2つの欄の長さが同じか」だけを確かめ、値は読みません。</p></div></li>
+   <li class="red"><div><h3>すぐクリップボードを空にする<span class="who ai">AI</span></h3>
+    <div class="os"><div><h3>Windows（PowerShell）</h3><pre>Set-Clipboard -Value " "</pre><p>空白1文字で上書きします。履歴がオンのままだった時は Win+V →「すべてクリア」も。</p></div><div><h3>Mac</h3><pre>printf '' | pbcopy</pre></div></div></div></li>
+   <li class="red"><div><h3>変更ボタンを押す<span class="who me">本人</span></h3><p>お金・メール・本人確認に関わるアカウントは本人が押します。テスト用のアカウントならAIが最後まで押してもOK。押したら「変更しました」の画面を確かめます。</p></div></li>
+   <li><div><h3>古い項目をアーカイブして記録<span class="who ai">AI</span></h3><pre>op item delete &lt;古いID&gt; --archive</pre><p>削除ではなくアーカイブなので戻せます。最後に「何を・いつ・どの項目IDに変えたか」をメモに1行（値は書かない）。</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band gray">
+ <div class="wrap">
+  <h2>本人に貼ってもらう時（アプリやスマホの画面など）</h2>
+  <ol class="steps">
+   <li><div><h3>AIがクリップボードに入れて「貼ってください」と言う<span class="who ai">AI</span></h3><p>本人は1Passwordを開いてコピーしなくていい。<b>貼るだけ</b>です。</p></div></li>
+   <li><div><h3>本人が欄に ⌘V して「貼ったよ」と返す<span class="who me">本人</span></h3><p>押す場所がわかりにくい時は、AIが赤丸をつけた画面の画像を1枚渡します。</p></div></li>
+   <li class="red"><div><h3>AIがすぐ空にする<span class="who ai">AI</span></h3><p>「貼ったよ」を受けたら、上の5番のコマンドでクリップボードを空にします。</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>つまずきやすい所</h2>
+  <div class="tbl"><table>
+   <thead><tr><th>こうなった</th><th>理由</th><th>こうする</th></tr></thead>
+   <tbody>
+    <tr><td>入れたのに <code>op</code> が見つからない</td><td>ターミナルが古いPATHのまま</td><td>ターミナルを開き直す。だめならサインアウトして入り直す</td></tr>
+    <tr><td>毎回1Passwordアプリが前に出てくる</td><td>アプリ画面で操作している</td><td>一覧・作成・アーカイブは <code>op</code> で裏で。アプリを開くのは本人が「今いいよ」と言った時だけ</td></tr>
+    <tr><td>新しいパスワードの欄が空のまま</td><td>「新しいパスワード」欄には自動入力が入りにくい</td><td>クリップボード方式で貼る</td></tr>
+    <tr><td><code>op read</code> が読めない</td><td>欄名を日本語で書いた</td><td>英字のID（<code>password</code> など）で書く</td></tr>
+    <tr><td>別のアカウントの値が入った</td><td>同じサイトに項目が複数ある</td><td>項目名や項目IDで指定する</td></tr>
+    <tr><td>サイトに弾かれる</td><td>使えない記号が入っていた</td><td>英数字20文字で作り直す</td></tr>
+    <tr><td>許可の窓が時間切れ</td><td>本人がその場にいなかった</td><td>「許可が出ます」と先に一言かけてから動かす</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band gray">
+ <div class="wrap">
+  <h2>自分のPCのAIに渡す頼み文</h2>
+  <p>Windows＋Edge用です。下をコピーして、Claude Code などにそのまま貼ってください。サイト名だけ書き換えます。Macの方は「Windows」「Edge」「PowerShell」の所をMac用に替えて使えます。</p>
+  <div class="prompt">
+   <button class="copy" type="button" id="copyBtn">コピー</button>
+<pre id="promptText">これから「＿＿＿（サイト名）」のパスワードを変えたい。私のPCは Windows で、ブラウザは Edge。コマンドは PowerShell の形で。次の決まりで進めて。
+
+決まり
+- パスワードの値は、画面・チャット・ファイル・ログのどこにも表示しない。値を読むのは op のコマンドの中だけ。
+- 1Passwordのアプリは前に出さず、op（1Password CLI）で裏で操作する。許可（Touch ID）が出る前に一言教えて。
+- 既存の項目は書き換えない。新しい項目「サイト名（正本）」を op item create --generate-password='20,letters,digits' で作る。
+- 始める前に、Windowsの「クリップボードの履歴」がオフか私に確かめてもらって。
+- 新しい値は Set-Clipboard -Value (op read "op://Personal/<ID>/password").Trim() でクリップボードに入れる。Edgeの「新しいパスワード」と「確認」の欄には私が Ctrl+V で貼るので、入れたら「貼って」と言って。
+- 私が「貼ったよ」と言ったら、すぐ Set-Clipboard -Value " " でクリップボードを上書きして空にする。
+- 変更の確定ボタンは私が押す。押してほしい所はスクリーンショットに印をつけて見せて。
+- 変更できたら、古い項目は op item delete <ID> --archive でアーカイブ（削除しない）。
+- 最後に「何を・いつ・どの項目IDにしたか」だけを1行で報告（値は書かない）。</pre>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">2026年12月時点で実際に回している手順をもとにしています。コマンドは1Password CLI 2系の書き方です。</div></footer>
+
+<script>
+{
+ const b=document.getElementById('copyBtn');
+ b.addEventListener('click',async()=>{
+  const t=document.getElementById('promptText').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='コピーしました'}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('promptText'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択したので ⌘C で'}
+  setTimeout(()=>{b.textContent='コピー'},2500);
+ });
+}
+</script>
+</body>
+</html>
