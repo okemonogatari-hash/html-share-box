@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>1Password×AI 作業フロー</title>
+<title>1Password×AI 虎の巻</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -78,6 +78,18 @@ th{font-size:14px;color:var(--sub);font-weight:700}
 .price .big{display:block;font-size:34px;font-weight:900;letter-spacing:-.02em;color:#c23a17;white-space:nowrap}
 .price span{display:block;font-size:14px;color:var(--sub)}
 @media(max-width:600px){.price{grid-template-columns:minmax(0,1fr)}}
+.toc{background:#fff;border-bottom:1px solid var(--line)}
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.map a{display:block;height:100%;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;background:#fff}
+.map a:hover{border-color:var(--blue);background:var(--blue-soft)}
+.map b{display:block;font-size:18px}
+.map span{display:block;font-size:14px;color:var(--sub);line-height:1.5}
+.num{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:#fff;font-size:.8em;margin-right:.4em;vertical-align:.08em}
+h1 small{display:block;font-size:.45em;font-weight:700;color:var(--sub);margin-top:10px;letter-spacing:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:12px}
+.mini{margin:4px 0 10px;padding-left:1.4em}
+@media(max-width:760px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.map{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:13px;color:var(--sub)}
 .src{font-size:14px;color:var(--sub);margin-top:14px}
 .src a{color:var(--blue)}
@@ -89,8 +101,8 @@ footer{font-size:13px;color:var(--sub)}
 
 <section class="band top">
  <div class="wrap">
-  <h1>1Password×AIの作業フロー<br>（クリップボード方式）</h1>
-  <p class="lead">パスワードの値を、AIにも画面にも一度も見せずに「作る→貼る→片づける」までを回す手順です。人が読んでも、自分のPCのAI（Claude Code など）に渡しても同じように動けるように書いています。<b>Windows＋Edge</b>の方は、下の「Windows＋Edgeの注意」を先に読んでください。</p>
+  <h1>1Password×AI 虎の巻<br><small>Claude Code・Codexで、値を見せずに管理する</small></h1>
+  <p class="lead">パスワードの値を、AIにも画面にも一度も見せずに「作る→貼る→片づける」までを回す手順です。人が読んでも、自分のPCのAI（Claude Code・Codex）に渡しても同じように動けるように書いています。これから始める人は「1 始める」から、もう使っている人は「3 つなぐ」から読んでください。<b>Windows＋Edge</b>の方は「Windows＋Edgeの注意」も先に。</p>
   <div class="route" aria-label="値の通り道">
    <div class="st"><div class="dot">1</div><div><b>金庫で作る</b><span>1Passwordで新しいパスワードを生成して保存</span><em class="eye">値：誰も見ない</em></div></div>
    <div class="st"><div class="dot">2</div><div><b>クリップボードへ</b><span><code>op read</code> の結果を表示せずにそのままコピー</span><em class="eye">値：画面に出さない</em></div></div>
@@ -99,21 +111,74 @@ footer{font-size:13px;color:var(--sub)}
   </div>
  </div>
 </section>
+<section class="band toc" id="toc">
+ <div class="wrap">
+  <h2>このページの地図</h2>
+  <ol class="map">
+   <li><a href="#start"><b>1 始める</b><span>ソースネクスト3年版で導入（ファミリー）</span></a></li>
+   <li><a href="#kit"><b>2 守りを固める</b><span>Emergency Kit・復元コード</span></a></li>
+   <li><a href="#setup"><b>3 つなぐ</b><span>CLIの準備・Claude CodeとCodex・Windows＋Edge</span></a></li>
+   <li><a href="#change"><b>4 直す</b><span>パスワードを変える流れ・貼ってもらう流れ</span></a></li>
+   <li><a href="#trouble"><b>5 困ったら</b><span>つまずき表・実際にこけた所12件</span></a></li>
+   <li><a href="#prompt"><b>6 AIに渡す</b><span>コピーして貼る頼み文</span></a></li>
+  </ol>
+ </div>
+</section>
 
-<section class="band">
+<section class="band" id="roles">
  <div class="wrap">
   <h2>だれが何をするか</h2>
   <div class="roles">
-   <div class="card me"><h3>本人</h3><ul><li>「このサイトを変えて」と頼む</li><li>Touch ID・1Passwordの許可を押す</li><li>大事なアカウントの<b>確定ボタン</b>を押す</li></ul></div>
+   <div class="card me"><h3>本人</h3><ul><li>「このサイトを変えて」と頼む</li><li>Windows Hello・Touch ID で1Passwordの許可を押す</li><li>大事なアカウントの<b>確定ボタン</b>を押す</li></ul></div>
    <div class="card ai"><h3>AI</h3><ul><li>正本を作り、クリップボードに入れる</li><li>欄に貼り、長さの一致だけ確かめる</li><li>古い項目のアーカイブと記録</li></ul></div>
    <div class="card op"><h3>1Password</h3><ul><li>値を持っている唯一の場所</li><li>アプリは前に出さず、裏で<code>op</code>（CLI）が動く</li><li>古い項目はアーカイブ（あとで戻せる）</li></ul></div>
   </div>
  </div>
 </section>
-
-<section class="band gray">
+<section class="band sn" id="sourcenext">
  <div class="wrap">
-  <h2>最初に1回だけの準備</h2>
+  <h2><span class="num">1</span>始める：ソースネクスト3年版で導入（ファミリー）</h2>
+  <p>これから1Passwordを導入する時の流れです。11月に実際に3年版を買って使い始めた記録（ノウハウ図書館の記事）をもとに、ファミリーで始める形に置き換えました。</p>
+  <div class="price">
+   <div><b>Amazon ファミリー5人用 カード版</b><span class="big">19,980円</span><span>ブラックフライデーセール（参考価格25,003円）・ポイント2%</span></div>
+   <div><b>Amazon 1人用 カード版</b><span class="big">9,980円</span><span>ブラックフライデーセール（参考価格17,980円）</span></div>
+  </div>
+  <p class="src">2026年12月4日にAmazonの売り場で見た値段です。セールの終わる日はページに書いてありませんでした。同じ名前の「ファミリー 3年版」の別ページは在庫切れだったので、「ファミリー5人用 カード版」を選んでください。</p>
+
+  <h3 class="sub">始めるまでの流れ</h3>
+  <ol class="steps">
+   <li><div><h3>3年版を買う<span class="who me">本人</span></h3><p>画面が止まっても押し直さない（2つ買うことになります）。カード版はカードに書かれたシリアル番号を、ソースネクストのマイページで製品登録します。</p></div></li>
+   <li><div><h3>マイページの「利用開始」にコードを入れる<span class="who ai">AI</span><span class="who me">送信は本人OK</span></h3><p>「お持ちの製品一覧」→「1Password 3年版」→「シリアル番号の確認」でコードを見て、「利用開始」に入れる。コードは3年分の利用券なので、チャットや写真で人に渡さない。</p></div></li>
+   <li class="red"><div><h3>大きな青いボタン「1Passwordアカウントを登録」で新しく作る<span class="who me">本人</span></h3><p>初めての人はこちら。ファミリーを<b>管理する人</b>のメールで作ります。（もう1Passwordを使っている人だけは、下の文字のリンク「すでに1Passwordアカウントを持ち」を選びます。）</p></div></li>
+   <li class="red"><div><h3>Emergency Kit を保存する<span class="who me">本人</span></h3><p>くわしくは次の「2 守りを固める」へ。</p><p>作った時に出る「Emergency Kit」に、ログインに使うシークレットキーが入っています。印刷するか、自分だけが開ける所にしまう。AIには見せません。あとから取り出す時は、ブラウザで <b>my.1password.com にサインイン → 右上の自分の名前 →「アカウントを管理」→「Emergency Kitを保存」</b>でPDFが出ます（今のアプリの中からは出せません）。作った時に保存していれば、まず「ダウンロード」フォルダを探してみて。アプリの設定に「復元コード」があれば、それも作っておくと安心です。</p></div></li>
+   <li><div><h3>家族を招待する<span class="who me">本人</span></h3><p>1Password.com にログインして、家族のメールアドレスで招待。家族それぞれが自分のアカウントを作ります。共有したい物（Wi-Fi・動画サービスなど）は共有の保管庫へ、個人の物は各自の保管庫へ。</p></div></li>
+   <li><div><h3>Edge に保存しているパスワードを取り込む<span class="who ai">AI 案内</span><span class="who me">本人</span></h3><p>Edgeから書き出して1Passwordへ取り込み、件数が揃ったのを確かめてから、Edge側を削除。書き出したファイルはパスワードがそのまま入っているので、取り込んだらすぐ削除します。上の「Windows＋Edgeの注意」もあわせて。</p></div></li>
+   <li><div><h3>CLI をつないで、このページの流れへ<span class="who ai">AI</span></h3><p>「3 つなぐ」でCLIをつなげば、あとはAIと一緒にパスワードを1件ずつ強くしていけます。</p></div></li>
+  </ol>
+  <p>今使っている別のパスワード管理サービスの期限が近い時は、期限の前に取り込みまで済ませておくと安心です。年末年始はサポートの返事が遅れやすいので、早めの平日がおすすめ。</p>
+  <p class="src">詳しい実録：<a href="https://library.libecity.com/articles/01M7VB56W3YJ6BCQ4YWA72VQNF">【44％オフ】1Passwordを3年分9,980円で買った話｜乗り換えはAIにおまかせ（リベシティ ノウハウ図書館）</a>／<a href="https://www.sourcenext.com/product/1password/">ソースネクスト｜1Password 3年版</a>／<a href="https://support.1password.com/import-edge/">1Password：Edgeから取り込む</a>／<a href="https://support.1password.com/disable-browser-password-manager/">1Password：ブラウザ内蔵のパスワードマネージャーをオフにする</a></p>
+ </div>
+</section>
+<section class="band" id="kit">
+ <div class="wrap">
+  <h2><span class="num">2</span>守りを固める：Emergency Kit と復元コード</h2>
+  <div class="two">
+   <div class="card op"><h3>Emergency Kit とは</h3><p>アカウントのメールアドレス、サインイン先、<b>シークレットキー</b>（ログインに使う長い英数字）が書かれたPDFです。新しいPCやスマホでサインインする時に要ります。マスターパスワードを書き込む欄もありますが、書くかどうかは自分で決めます。</p></div>
+   <div class="card me"><h3>どこから出す？</h3><p>アカウントを作った時に出ます。あとから出す時は、ブラウザで：</p><ol class="mini"><li><b>my.1password.com</b> にサインイン</li><li>右上の自分の名前</li><li>「アカウントを管理」（Manage Account）</li><li>「Emergency Kitを保存」（Save Emergency Kit）</li></ol><p>今のアプリ（1Password 8）の中からは出せません。まず「ダウンロード」フォルダに作った時の物がないか探してみて。</p></div>
+  </div>
+  <ol class="steps">
+   <li><div><h3>しまう場所は2か所</h3><p>印刷して家の安全な所に1枚。PDFは自分だけが開けるクラウドに1つ。1Passwordの中だけに置くと、1Passwordに入れなくなった時に取り出せません。</p></div></li>
+   <li class="red"><div><h3>AIには見せない</h3><p>Emergency Kit・シークレットキー・マスターパスワード・復元コードは、AIのチャットにも画面共有の録画にも出さない。AIに頼むのは「どこから出すか」の案内までです。</p></div></li>
+   <li><div><h3>復元コードも作っておく</h3><p>アプリの設定に「復元コードを設定する」と出ていれば作ります。マスターパスワードを忘れた時に使う物です。うちでは作ってから1時間は使えませんでした。しまい方はEmergency Kitと同じ。</p></div></li>
+   <li><div><h3>ファミリーの場合</h3><p>家族の誰かが入れなくなった時は、ファミリーを管理する人が復旧を手伝えます。管理する人自身のEmergency Kitは特に大事にしまっておきます。</p></div></li>
+  </ol>
+  <p class="src">出典：<a href="https://support.1password.com/emergency-kit/">1Password：Emergency Kit について</a>／<a href="https://support.1password.com/family-organizer/">1Password：ファミリーの管理者</a></p>
+ </div>
+</section>
+
+<section class="band gray" id="setup">
+ <div class="wrap">
+  <h2><span class="num">3</span>つなぐ：最初に1回だけの準備</h2>
   <ol class="steps">
    <li><div><h3>1Password CLI（<code>op</code>）を入れる</h3><p>入れたら、ターミナルを一度閉じて開き直してから <code>op --version</code> で番号が出るか確かめます。</p>
     <div class="os"><div><h3>Windows（PowerShell）</h3><pre>winget install 1password-cli</pre></div><div><h3>Mac</h3><pre>brew install 1password-cli</pre></div></div></div></li>
@@ -122,8 +187,23 @@ footer{font-size:13px;color:var(--sub)}
   </ol>
  </div>
 </section>
+<section class="band" id="ai">
+ <div class="wrap">
+  <h2>Claude Code と Codex、どちらでも同じ</h2>
+  <div class="tbl"><table>
+   <thead><tr><th></th><th>Claude Code</th><th>Codex</th></tr></thead>
+   <tbody>
+    <tr><td>op（1Password CLI）を使える？</td><td>使える</td><td>使える（うちでも op で動かしています）</td></tr>
+    <tr><td>Windowsで動くシェル</td><td>Git Bash があれば Bash、無ければ PowerShell</td><td>PowerShell（WSLで動かす場合は下の注意）</td></tr>
+    <tr><td>許可の窓はどこに出る？</td><td colspan="2">AIの画面ではなく、PCに出ます（Windows Hello・Touch ID）。本人がPCの前にいる時に動かす</td></tr>
+    <tr><td>頼み方</td><td colspan="2">「6 AIに渡す」の頼み文をそのまま。どちらのAIでも同じ決まりで動きます</td></tr>
+   </tbody>
+  </table></div>
+  <p>WSL（Linux側）で動かすAIの場合、WSLに入れた op は1Passwordアプリとつながりません。Windows側に入れた <code>op.exe</code> を呼ぶようにAIに伝えます。AIの権限の設定でコマンドが止められた時は、決まりを緩めずに、そのコマンドだけ本人が実行してもOKです。</p>
+ </div>
+</section>
 
-<section class="band" id="windows">
+<section class="band gray" id="windows">
  <div class="wrap">
   <h2>Windows＋Edgeの注意</h2>
   <div class="tbl"><table>
@@ -141,10 +221,9 @@ footer{font-size:13px;color:var(--sub)}
   <p class="src">出典：<a href="https://www.1password.dev/cli/get-started">1Password CLI はじめかた（公式）</a>／<a href="https://support.1password.com/disable-browser-password-manager/">ブラウザ内蔵のパスワードマネージャーをオフにする（1Password公式）</a>／<a href="https://support.1password.com/import-edge/">Edgeから取り込む（1Password公式）</a>／<a href="https://learn.microsoft.com/windows/win32/dataxchg/clipboard-formats">クリップボードの形式と履歴（Microsoft）</a>／<a href="https://code.claude.com/docs/en/setup">Claude Code のセットアップ（Windows）</a></p>
  </div>
 </section>
-
-<section class="band">
+<section class="band" id="change">
  <div class="wrap">
-  <h2>パスワードを変える時の流れ</h2>
+  <h2><span class="num">4</span>直す：パスワードを変える時の流れ</h2>
   <ol class="steps">
    <li><div><h3>新しい「正本」を作る<span class="who ai">AI</span></h3><p>古い項目は書き換えず、新しい項目を1件作ります。出力は項目IDだけ見ます。</p>
     <pre>op item create --category login --vault Personal \
@@ -164,8 +243,7 @@ footer{font-size:13px;color:var(--sub)}
   </ol>
  </div>
 </section>
-
-<section class="band gray">
+<section class="band gray" id="paste">
  <div class="wrap">
   <h2>本人に貼ってもらう時（アプリやスマホの画面など）</h2>
   <ol class="steps">
@@ -175,10 +253,9 @@ footer{font-size:13px;color:var(--sub)}
   </ol>
  </div>
 </section>
-
-<section class="band">
+<section class="band" id="trouble">
  <div class="wrap">
-  <h2>つまずきやすい所</h2>
+  <h2><span class="num">5</span>困ったら：つまずきやすい所</h2>
   <div class="tbl"><table>
    <thead><tr><th>こうなった</th><th>理由</th><th>こうする</th></tr></thead>
    <tbody>
@@ -193,44 +270,17 @@ footer{font-size:13px;color:var(--sub)}
   </table></div>
  </div>
 </section>
-
-<section class="band" id="trouble">
+<section class="band gray" id="real">
  <div class="wrap">
   <h2>実際にこけた所と、どう抜けたか</h2>
   <p>この手順で1か月半、パスワード約950件を整理した中で、実際に止まった所です。Macで起きた物もありますが、EdgeとWindowsでも同じ形で起きます。</p>
   <div class="cases"><article class="case"><h3>ブラウザ内蔵の候補が出続ける</h3><dl><dt>起きたこと</dt><dd>Edge（Chrome）の「保存を提案」をオフにしたのに、パスワード欄で1Passwordとブラウザの候補が両方出る。</dd><dt>なぜ</dt><dd>オフにしても、ブラウザに保存済みのパスワードが残っている限り候補は出続けます。</dd><dt>こう抜けた</dt><dd>ブラウザの保存一覧と1Passwordを「サイト＋ユーザー名」で照らし合わせ、1Passwordに揃っているのを確かめてから、ブラウザ側を削除。</dd><dt>次から</dt><dd>ブラウザの「すべて削除」はパスキーも一緒に消えます。押すのは本人、照合の後で。</dd></dl></article><article class="case"><h3>勝手に別のパスワードが入る</h3><dl><dt>起きたこと</dt><dd>銀行の「新しいパスワード」欄をクリックしたら、1Passwordが32字の別の値を作って入れてしまった。</dd><dt>なぜ</dt><dd>新しいパスワード欄を見ると、1Passwordが「作りますか？」の窓を出し、その窓がフォーカスを取ります。</dd><dt>こう抜けた</dt><dd>入った値を消し、窓が出たら Esc で閉じてから、正本の値をクリップボードから貼る。</dd><dt>次から</dt><dd>変更が終わったら、貼った値が正本と同じかを確かめてからクリップボードを空にする。</dd></dl></article><article class="case"><h3>新しいパスワード欄が空のまま</h3><dl><dt>起きたこと</dt><dd>自動入力をしたのに「新しいパスワード」「確認」の欄に何も入らない。</dd><dt>なぜ</dt><dd>この種類の欄には自動入力が入らないことが多いです。</dd><dt>こう抜けた</dt><dd>このページのクリップボード方式で貼る。</dd><dt>次から</dt><dd>最初からクリップボード方式で進めると早いです。</dd></dl></article><article class="case"><h3>IDとパスワードが2画面に分かれている</h3><dl><dt>起きたこと</dt><dd>1画面目がID、2画面目がパスワードのログインで、自動入力が入らない／隠れた欄に入る。</dd><dt>なぜ</dt><dd>ページに最初から2つの欄があり、隠れている方に値が入ることがあります。</dd><dt>こう抜けた</dt><dd>1枚でIDとパスワードが両方見える古いログイン画面を探して使う。だめなら、IDは手で入れ、パスワードはクリップボード方式。</dd><dt>次から</dt><dd>1Passwordの公式「2画面のログインを保存する」手順で保存し直すと出やすくなります。</dd></dl></article><article class="case"><h3>別アカウントの値が入る</h3><dl><dt>起きたこと</dt><dd>同じサイトの項目がいくつもあり、AIの自動入力で別アカウントのパスワードが入った。</dd><dt>なぜ</dt><dd>「おすすめ」の一番上が、入りたいアカウントとは限りません。</dd><dt>こう抜けた</dt><dd>そのサイトは「（正本）」と名前をつけた1件だけ残し、古い項目はアーカイブ。AIには項目名で指名して頼む。</dd><dt>次から</dt><dd>「正本は1サービス1件」にしておくと、人もAIも迷いません。</dd></dl></article><article class="case"><h3>もう変えたのに「危ない」に出る</h3><dl><dt>起きたこと</dt><dd>パスワードの点検一覧で、2日前に変えたサービスが一番上に出た。</dd><dt>なぜ</dt><dd>「漏えい事件があった」という印は、変えたかどうかを見ずに付きます。</dd><dt>こう抜けた</dt><dd>名前の「（正本）」と、変えた日の記録で済みを確かめてから次を選ぶ。</dd><dt>次から</dt><dd>変えたら、項目名に「（正本）」をつけ、どこかに1行メモを残す。</dd></dl></article><article class="case"><h3>パスキーの登録がすぐ失敗する</h3><dl><dt>起きたこと</dt><dd>AIが「パスキーを追加」を押すと、すぐ「登録に失敗しました」になる。</dd><dt>なぜ</dt><dd>パスキーは、画面のいちばん手前にあるページでしか作れません。AIが裏のタブで押していました。</dd><dt>こう抜けた</dt><dd>そのタブを手前に出してから押し直す。最後の「パスキーを保存」の窓はOS側の窓なので、本人が押す。</dd><dt>次から</dt><dd>保存先は、新規ではなく既存の正本を選ぶ。</dd></dl></article><article class="case"><h3>パスキーの確認がループする</h3><dl><dt>起きたこと</dt><dd>Googleの本人確認で、パスキー→1Password→また最初へ、とぐるぐる回る。</dd><dt>なぜ</dt><dd>パスキーが元はApple（やWindows Hello）にあり、受付係だけを1Passwordに替えたため。自動入力の担当を替えても、過去のパスキーは自動では引っ越しません。</dd><dt>こう抜けた</dt><dd>端末の認証（顔・指紋・PIN）をもう一度試したら通った。ほかに、画面の「別の方法を試す」でパスワードや通知を選ぶ道もあります。</dd><dt>次から</dt><dd>古いパスキーは、1Passwordで実際にログインできるのを確かめるまで消さない。</dd></dl></article><article class="case"><h3>パスキーが別サービスの項目に入る</h3><dl><dt>起きたこと</dt><dd>Facebookのパスキーを作ったら、Instagramの項目に入った。</dd><dt>なぜ</dt><dd>Facebook・Instagramは1つのアカウントになっていて、設定画面の住所がinstagram側でした。</dd><dt>こう抜けた</dt><dd>その項目を「Meta（Facebook・Instagram）（正本）」に名前を変えてまとめた。</dd><dt>次から</dt><dd>作る前に、保存したい項目のWebサイト欄にその画面の住所を足しておく。</dd></dl></article><article class="case"><h3>欄のアイコンから候補が出ない</h3><dl><dt>起きたこと</dt><dd>パスワード欄の1Passwordアイコンを押しても、保存済みのログインが出ない。</dd><dt>なぜ</dt><dd>サイトの作りによって起きます（原因の公式説明は見つからず）。</dd><dt>こう抜けた</dt><dd>ブラウザのツールバーの1Passwordボタンから選ぶと入った。</dd><dt>次から</dt><dd>それでもだめなら、サイト名と拡張の版を添えて1Passwordに問い合わせ。</dd></dl></article><article class="case"><h3>許可の窓が時間切れ</h3><dl><dt>起きたこと</dt><dd>AIが op で一覧を読もうとしたら「authorization timeout」で止まった。</dd><dt>なぜ</dt><dd>本人がPCの前にいなくて、許可（顔・指紋・PIN）を押せなかった。</dd><dt>こう抜けた</dt><dd>「今から許可が出ます」と声をかけてから、もう一度動かす。</dd><dt>次から</dt><dd>点検やまとめ作業は、本人がいる時間に回す。</dd></dl></article><article class="case"><h3>自分だけでやる時も遠回りしていた</h3><dl><dt>起きたこと</dt><dd>AIとやる時の「アプリで作る→コピー→貼る」を、自分でやる時もしていた。</dd><dt>なぜ</dt><dd>AIはサイトに直接打ち込まない決まりなので遠回りしていただけ。</dd><dt>こう抜けた</dt><dd>自分でやる時は、新しいパスワード欄で拡張の「Use Suggested Password」を押し、出てきた「ログインを更新」でUpdate。</dd><dt>次から</dt><dd>AIとやる時はクリップボード方式、自分でやる時は拡張の提案、と分ける。</dd></dl></article></div>
  </div>
 </section>
-
-<section class="band sn" id="sourcenext">
+<section class="band" id="prompt">
  <div class="wrap">
-  <h2>おまけ：ソースネクスト3年版で1Passwordを始める（ファミリー）</h2>
-  <p>これから1Passwordを導入する時の流れです。11月に実際に3年版を買って使い始めた記録（ノウハウ図書館の記事）をもとに、ファミリーで始める形に置き換えました。</p>
-  <div class="price">
-   <div><b>Amazon ファミリー5人用 カード版</b><span class="big">19,980円</span><span>ブラックフライデーセール（参考価格25,003円）・ポイント2%</span></div>
-   <div><b>Amazon 1人用 カード版</b><span class="big">9,980円</span><span>ブラックフライデーセール（参考価格17,980円）</span></div>
-  </div>
-  <p class="src">2026年12月4日にAmazonの売り場で見た値段です。セールの終わる日はページに書いてありませんでした。同じ名前の「ファミリー 3年版」の別ページは在庫切れだったので、「ファミリー5人用 カード版」を選んでください。</p>
-
-  <h3 class="sub">始めるまでの流れ</h3>
-  <ol class="steps">
-   <li><div><h3>3年版を買う<span class="who me">本人</span></h3><p>画面が止まっても押し直さない（2つ買うことになります）。カード版はカードに書かれたシリアル番号を、ソースネクストのマイページで製品登録します。</p></div></li>
-   <li><div><h3>マイページの「利用開始」にコードを入れる<span class="who ai">AI</span><span class="who me">送信は本人OK</span></h3><p>「お持ちの製品一覧」→「1Password 3年版」→「シリアル番号の確認」でコードを見て、「利用開始」に入れる。コードは3年分の利用券なので、チャットや写真で人に渡さない。</p></div></li>
-   <li class="red"><div><h3>大きな青いボタン「1Passwordアカウントを登録」で新しく作る<span class="who me">本人</span></h3><p>初めての人はこちら。ファミリーを<b>管理する人</b>のメールで作ります。（もう1Passwordを使っている人だけは、下の文字のリンク「すでに1Passwordアカウントを持ち」を選びます。）</p></div></li>
-   <li class="red"><div><h3>Emergency Kit を保存する<span class="who me">本人</span></h3><p>作った時に出る「Emergency Kit」に、ログインに使うシークレットキーが入っています。印刷するか、自分だけが開ける所にしまう。AIには見せません。あとから取り出す時は、ブラウザで <b>my.1password.com にサインイン → 右上の自分の名前 →「アカウントを管理」→「Emergency Kitを保存」</b>でPDFが出ます（今のアプリの中からは出せません）。作った時に保存していれば、まず「ダウンロード」フォルダを探してみて。アプリの設定に「復元コード」があれば、それも作っておくと安心です。</p></div></li>
-   <li><div><h3>家族を招待する<span class="who me">本人</span></h3><p>1Password.com にログインして、家族のメールアドレスで招待。家族それぞれが自分のアカウントを作ります。共有したい物（Wi-Fi・動画サービスなど）は共有の保管庫へ、個人の物は各自の保管庫へ。</p></div></li>
-   <li><div><h3>Edge に保存しているパスワードを取り込む<span class="who ai">AI 案内</span><span class="who me">本人</span></h3><p>Edgeから書き出して1Passwordへ取り込み、件数が揃ったのを確かめてから、Edge側を削除。書き出したファイルはパスワードがそのまま入っているので、取り込んだらすぐ削除します。上の「Windows＋Edgeの注意」もあわせて。</p></div></li>
-   <li><div><h3>CLI をつないで、このページの流れへ<span class="who ai">AI</span></h3><p>「最初に1回だけの準備」でCLIをつなげば、あとはAIと一緒にパスワードを1件ずつ強くしていけます。</p></div></li>
-  </ol>
-  <p>今使っている別のパスワード管理サービスの期限が近い時は、期限の前に取り込みまで済ませておくと安心です。年末年始はサポートの返事が遅れやすいので、早めの平日がおすすめ。</p>
-  <p class="src">詳しい実録：<a href="https://library.libecity.com/articles/01M7VB56W3YJ6BCQ4YWA72VQNF">【44％オフ】1Passwordを3年分9,980円で買った話｜乗り換えはAIにおまかせ（リベシティ ノウハウ図書館）</a>／<a href="https://www.sourcenext.com/product/1password/">ソースネクスト｜1Password 3年版</a>／<a href="https://support.1password.com/import-edge/">1Password：Edgeから取り込む</a>／<a href="https://support.1password.com/disable-browser-password-manager/">1Password：ブラウザ内蔵のパスワードマネージャーをオフにする</a></p>
- </div>
-</section>
-
-<section class="band gray">
- <div class="wrap">
-  <h2>自分のPCのAIに渡す頼み文</h2>
-  <p>Windows＋Edge用です。下をコピーして、Claude Code などにそのまま貼ってください。サイト名だけ書き換えます。Macの方は「Windows」「Edge」「PowerShell」の所をMac用に替えて使えます。</p>
+  <h2><span class="num">6</span>AIに渡す：頼み文</h2>
+  <p>Windows＋Edge用です。下をコピーして、Claude Code・Codex にそのまま貼ってください。サイト名だけ書き換えます。Macの方は「Windows」「Edge」「PowerShell」の所をMac用に替えて使えます。</p>
   <div class="prompt">
    <button class="copy" type="button" id="copyBtn">コピー</button>
 <pre id="promptText">これから「＿＿＿（サイト名）」のパスワードを変えたい。私のPCは Windows で、ブラウザは Edge。コマンドは PowerShell の形で。次の決まりで進めて。
@@ -249,7 +299,7 @@ footer{font-size:13px;color:var(--sub)}
  </div>
 </section>
 
-<footer class="band"><div class="wrap">2026年12月時点で実際に回している手順をもとにしています。コマンドは1Password CLI 2系の書き方です。</div></footer>
+<footer class="band"><div class="wrap">2026年12月時点で、実際にClaude Code・Codexと1Passwordで回している手順と、つまずいた記録をもとにしています。コマンドは1Password CLI 2系の書き方です。</div></footer>
 
 <script>
 {
