@@ -90,6 +90,21 @@ h1 small{display:block;font-size:.45em;font-weight:700;color:var(--sub);margin-t
 .mini{margin:4px 0 10px;padding-left:1.4em}
 @media(max-width:760px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.map{grid-template-columns:minmax(0,1fr)}}
+.qas{display:grid;gap:10px}
+.qa{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;position:relative;padding-right:28px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:10px;font-size:22px;color:var(--blue)}
+.qa[open] summary::after{content:"−"}
+.qa p{margin:0 0 14px}
+.lib{background:var(--blue-soft)}
+.libs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.libcard{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--ink);text-decoration:none}
+.libcard:hover{border-color:var(--blue)}
+.libcard b{display:block;font-size:17px;line-height:1.5;margin:6px 0;color:var(--blue)}
+.libcard span{display:block;font-size:14px;color:var(--sub)}
+.libcard .tag{display:inline-block;font-size:13px;font-weight:700;background:var(--blue-soft);color:var(--blue);padding:1px 9px;border-radius:6px}
+@media(max-width:760px){.libs{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:13px;color:var(--sub)}
 .src{font-size:14px;color:var(--sub);margin-top:14px}
 .src a{color:var(--blue)}
@@ -115,12 +130,14 @@ footer{font-size:13px;color:var(--sub)}
  <div class="wrap">
   <h2>このページの地図</h2>
   <ol class="map">
-   <li><a href="#start"><b>1 始める</b><span>ソースネクスト3年版で導入（ファミリー）</span></a></li>
+   <li><a href="#sourcenext"><b>1 始める</b><span>ソースネクスト3年版で導入（ファミリー）</span></a></li>
    <li><a href="#kit"><b>2 守りを固める</b><span>Emergency Kit・復元コード</span></a></li>
    <li><a href="#setup"><b>3 つなぐ</b><span>CLIの準備・Claude CodeとCodex・Windows＋Edge</span></a></li>
    <li><a href="#change"><b>4 直す</b><span>パスワードを変える流れ・貼ってもらう流れ</span></a></li>
    <li><a href="#trouble"><b>5 困ったら</b><span>つまずき表・実際にこけた所12件</span></a></li>
    <li><a href="#prompt"><b>6 AIに渡す</b><span>コピーして貼る頼み文</span></a></li>
+   <li><a href="#faq"><b>7 よくある質問</b><span>13問</span></a></li>
+   <li><a href="#library"><b>もっとくわしく</b><span>ノウハウ図書館の実録2本</span></a></li>
   </ol>
  </div>
 </section>
@@ -138,7 +155,7 @@ footer{font-size:13px;color:var(--sub)}
 <section class="band sn" id="sourcenext">
  <div class="wrap">
   <h2><span class="num">1</span>始める：ソースネクスト3年版で導入（ファミリー）</h2>
-  <p>これから1Passwordを導入する時の流れです。11月に実際に3年版を買って使い始めた記録（ノウハウ図書館の記事）をもとに、ファミリーで始める形に置き換えました。</p>
+  <p>これから1Passwordを導入する時の流れです。11月に実際に3年版を買って使い始めた記録（ノウハウ図書館の記事 <a href="https://library.libecity.com/articles/01M7VB56W3YJ6BCQ4YWA72VQNF">「3年分9,980円で買った話」</a>）をもとに、ファミリーで始める形に置き換えました。</p>
   <div class="price">
    <div><b>Amazon ファミリー5人用 カード版</b><span class="big">19,980円</span><span>ブラックフライデーセール（参考価格25,003円）・ポイント2%</span></div>
    <div><b>Amazon 1人用 カード版</b><span class="big">9,980円</span><span>ブラックフライデーセール（参考価格17,980円）</span></div>
@@ -224,6 +241,7 @@ footer{font-size:13px;color:var(--sub)}
 <section class="band" id="change">
  <div class="wrap">
   <h2><span class="num">4</span>直す：パスワードを変える時の流れ</h2>
+  <p>どれから直すかは、1Passwordの「Watchtower」の危ない順で。実録は図書館の記事 <a href="https://library.libecity.com/articles/01M5TZKNY4MYB0BVRPZ27522E3">「危ない順」にラクに直す方法</a> へ。</p>
   <ol class="steps">
    <li><div><h3>新しい「正本」を作る<span class="who ai">AI</span></h3><p>古い項目は書き換えず、新しい項目を1件作ります。出力は項目IDだけ見ます。</p>
     <pre>op item create --category login --vault Personal \
@@ -298,6 +316,23 @@ footer{font-size:13px;color:var(--sub)}
   </div>
  </div>
 </section>
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2><span class="num">7</span>よくある質問</h2>
+  <div class="qas"><details class="qa"><summary>AIにパスワードを見られない？</summary><p>値を読むのは <code>op</code> のコマンドの中だけにして、画面・チャット・ファイルには出しません。ただ、AIはコマンドを書けるので「絶対に読めない」仕組みではありません。だから頼み文で決まりを渡し、AIが動かすコマンドを横で見ておきます。</p></details><details class="qa"><summary>クリップボードに残るのが心配</summary><p>貼り終えたらすぐ空にします。Windowsは「クリップボードの履歴」と「デバイス間で共有」をオフに。オンのまま貼ってしまったら Win+V →「すべてクリア」。</p></details><details class="qa"><summary>CLI（黒い画面）は使ったことがない</summary><p>打つのはAIです。本人がするのは、最初の準備で1回入れることと、許可の窓（顔・指紋・PIN）を押すことだけ。</p></details><details class="qa"><summary>Claude Code と Codex、どっちがいい？</summary><p>どちらでも同じ決まりで動きます。普段使っている方でOK。「3 つなぐ」の表を見てください。</p></details><details class="qa"><summary>1Passwordが流出したって聞いたけど？</summary><p>2026年11月25日に、1Password社員のGitHub経由で顧客の記録（氏名・メールなど）が持ち出されたと報じられました。保管庫の中身は無事と説明されています。1Passwordを名乗る「リセット」「確認」メールのリンクは開かず、アプリか公式サイトから確かめます。</p></details><details class="qa"><summary>ソースネクストも流出があったよね？</summary><p>2026年10月の件で流れた可能性があるのは、ソースネクストの会員情報（氏名・メール・ソースネクストのログイン用パスワードなど）です。1Passwordの保管庫の中身は対象外と案内されています。前から登録していた人は、ソースネクストのパスワードを変えておきます。両学長は公式からの購入をすすめているので、ソースネクスト版は自己責任で。</p></details><details class="qa"><summary>Edgeに保存しているパスワードはどうする？</summary><p>1Passwordへ取り込み、件数が揃ったのを確かめてからEdge側を削除します。残しておくとEdgeの候補が出続けて、古い値を入れてしまいます。</p></details><details class="qa"><summary>家族に自分のパスワードが見られちゃう？</summary><p>ファミリーでも、自分の保管庫は自分だけのものです。家族に見えるのは、共有の保管庫に入れた物だけ。</p></details><details class="qa"><summary>マスターパスワードを忘れたら？</summary><p>Emergency Kitにはマスターパスワードは載っていません（自分で書いた場合だけ）。忘れた時のために復元コードを作っておくか、ファミリーなら管理する人に復旧を手伝ってもらいます。</p></details><details class="qa"><summary>AIが勝手にサイトの変更ボタンを押さない？</summary><p>確定ボタンは本人が押す、送信の前は必ず聞く、を頼み文に入れてあります。テスト用のアカウント以外は、最後の一押しは本人です。</p></details><details class="qa"><summary>パスキーって何？パスワードと何が違う？</summary><p>パスキーはサイトと端末の間の暗号の鍵で、顔・指紋・PINはその鍵を使うための本人確認です。自動入力の担当を1Passwordに替えても、AppleやWindowsに入っていた古いパスキーは自動では引っ越しません。</p></details><details class="qa"><summary>どれから変えればいい？</summary><p>1Passwordアプリの「Watchtower」に、使い回し・弱い・漏えいが並びます。お金とメールのアカウントから順に。進め方は図書館の「危ない順」の記事がくわしいです。</p></details><details class="qa"><summary>スマホでも使える？</summary><p>同じアカウントでスマホのアプリにサインインすれば、同じ中身が使えます。AIと一緒にパスワードを直す作業はPCで。</p></details></div>
+ </div>
+</section>
+<section class="band lib" id="library">
+ <div class="wrap">
+  <h2>もっとくわしく：ノウハウ図書館の実録</h2>
+  <p>このページのもとになった実録です。リベシティのノウハウ図書館で読めます。AIにリンクを渡して「この記事のとおりに進めて」と頼むこともできます。</p>
+  <div class="libs">
+   <a class="libcard" href="https://library.libecity.com/articles/01M5TZKNY4MYB0BVRPZ27522E3"><span class="tag">使い始めたら</span><b>クロコが最高のセキュリティパートナーに！1Passwordから「危ない順」にラクに直す方法</b><span>1Passwordを入れたあと、AIと一緒に危ないパスワードから1件ずつ直していく話。このページの「4 直す」の元。</span></a>
+   <a class="libcard" href="https://library.libecity.com/articles/01M7VB56W3YJ6BCQ4YWA72VQNF"><span class="tag">安く始める・乗り換える</span><b>【44％オフ】1Passwordを3年分9,980円で買った話｜乗り換えはAIにおまかせ</b><span>ソースネクスト3年版を買って、今のアカウントのまま切り替えた実録。このページの「1 始める」の元。</span></a>
+  </div>
+ </div>
+</section>
+
 
 <footer class="band"><div class="wrap">2026年12月時点で、実際にClaude Code・Codexと1Passwordで回している手順と、つまずいた記録をもとにしています。コマンドは1Password CLI 2系の書き方です。</div></footer>
 
