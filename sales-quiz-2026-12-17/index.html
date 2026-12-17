@@ -307,6 +307,18 @@ a{color:var(--pink-deep)}
 }
 .step-box h3{color:var(--mint-deep);font-size:17px}
 
+.share-card{border-color:var(--mint);background:linear-gradient(160deg,#fff 55%,var(--mint-soft))}
+.share-steps{margin:0;padding-left:1.5em;display:grid;gap:6px;font-size:15px}
+.share-steps li::marker{color:var(--mint-deep);font-family:var(--display);font-weight:900}
+.share-steps small{font-size:13.5px;color:var(--sub)}
+.ai-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prompt-fold summary{cursor:pointer;font-family:var(--display);font-size:14px;font-weight:700;color:var(--mint-deep);list-style:none}
+.prompt-fold summary::-webkit-details-marker{display:none}
+.prompt-fold pre{
+  margin:8px 0 0;padding:13px 14px;background:#fffdfb;border:1.5px solid var(--line);border-radius:14px;
+  font-family:var(--body);font-size:13.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;
+}
+
 .links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
 .link-card{
   background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;
@@ -522,6 +534,52 @@ const TYPES = {
     pitfall: "自分の行動スピードが速すぎて、慎重に考えたい相手が「ちょっと急かされてるかも…」と置いてけぼりになりがち。",
     remedy: "一歩目を提案する前に「いま一番気になっていることって何ですか？」と一呼吸おいて聞くだけで、成約率がぐっと上がるよ！",
     firstStep: "相手が「それならやってみようかな」とすぐYESと言える、小さな“お試し枠”を1つだけ作ってみよう。"
+  }
+};
+
+/* 画像生成AIに渡す材料。絵の中の文字は短いほど崩れにくいので、画面の文とは別に短い版を持つ */
+const SHARE_ART = {
+  partner: {
+    animal: "ふわふわの白いうさぎ",
+    scene: "窓辺の小さなカフェのテーブルで、湯気の立つお茶をはさんで、友だちの小鳥の話に身を乗り出して耳をかたむけている。テーブルにチューリップの花びん",
+    color: "やわらかいピンクとクリーム色",
+    points: ["1対1でじっくり聞く", "正直に伝える", "紹介が広がる"],
+    step: "気になる1人に「最近どう？」と連絡する"
+  },
+  navigator: {
+    animal: "丸いめがねのふくろう",
+    scene: "大きな手描きの地図を広げ、からまった毛糸玉を1本の道にほどきながら、友だちの小鳥に行き先を指さして見せている。そばに方位磁石",
+    color: "ミントグリーンと淡い黄色",
+    points: ["悩みを3つに整理", "実例と比較を見せる", "背景から提案する"],
+    step: "よく聞かれる悩みを1枚のメモにする"
+  },
+  storyteller: {
+    animal: "目をきらきらさせたきつね",
+    scene: "開いた絵本から虹と気球と星が飛び出し、それを両手を広げて見せている。まわりの動物たちが身を乗り出してわくわくしている",
+    color: "ひまわりの黄色とコーラルピンク",
+    points: ["試したことをシェア", "叶う未来を描く", "体験会で伝える"],
+    step: "わくわくした事を1つシェアする"
+  },
+  craftsman: {
+    animal: "エプロン姿のビーバー",
+    scene: "道具が並ぶ木の工房で、磨き上げてきらりと光る小さな宝箱を、誇らしげに両手で差し出している。見ている友だちの小鳥が目を丸くしている",
+    color: "あたたかい木の色と水色",
+    points: ["実物を先に見せる", "良いものだけ勧める", "作品が紹介を呼ぶ"],
+    step: "見本を1つ、すぐ見せられる所に置く"
+  },
+  hub: {
+    animal: "にこにこの柴犬",
+    scene: "にぎやかなガーデンパーティーの真ん中で、うさぎと小鳥の手を取って引き合わせている。まわりに動物の輪とガーランドの飾り",
+    color: "オレンジと若草色",
+    points: ["人の輪で信頼が育つ", "先に人をつなぐ", "場を変えて出会う"],
+    step: "いつもと違う集まりに1回顔を出す"
+  },
+  booster: {
+    animal: "赤いスカーフのペンギン",
+    scene: "朝の光の中、小さな飛び石の1つ目へ軽やかにジャンプしながら、後ろの友だちの小鳥に手を差し出している。道の先にゴールの旗",
+    color: "空色と元気な赤",
+    points: ["小さなお試しから", "ゴールを一緒に決める", "試してすぐ直す"],
+    step: "小さな「お試し枠」を1つ作る"
   }
 };
 
@@ -1194,6 +1252,43 @@ function buildHybridMessage(res) {
   };
 }
 
+const quoteCatch = c => c.includes("「") ? c : `「${c}」`;
+
+function buildImagePrompt(res) {
+  const m = res.main, a = SHARE_ART[m.id];
+  const sf = res.activeSF.slice(0, 3).join("・");
+  return `SNSに投稿する、縦長（4:5）の画像を1枚作ってください。
+「売り込まない、わたし流営業スタイル診断」の結果を、ひと目で伝わるかわいいポスターにします。
+
+■ 絵
+・主役：私がこのチャットに写真やアイコンを付けていたら、その人（キャラ）の特徴を残してイラストにする。付けていなければ「${a.animal}」
+・場面：${a.scene}
+・雰囲気：絵本のようなあたたかい手描き風。主役の表情を大きく、いきいきと
+・色：${a.color}を中心に、明るい背景
+
+■ 画像に入れる文字（この日本語をそのまま正確に）
+小さく上に：わたし流営業スタイル診断
+いちばん大きく：${m.name}
+その下に：${quoteCatch(m.catch)}
+3つの丸いふだ：${a.points.join("／")}${sf ? `\n小さなリボン：わたしの強み ${sf}` : ""}
+下の帯：明日の一歩　${a.step}
+すみに小さく：#ゆるっと営業相談会
+
+■ 仕上がり
+・スマホの小さな画面でも読める、太めの丸い文字
+・上に題名、真ん中に絵、下にふだと帯。文字は主役の顔から離し、四辺に余白をとる
+・画像の中の文字は、上に書いたものだけにする`;
+}
+
+async function copyText(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(okMsg);
+  } catch (e) {
+    showToast("コピーできなかったよ。文章を長押しで選んでコピーしてね");
+  }
+}
+
 function renderResult() {
   setTopbar(true, "診断結果", "完了！", 100);
   const res = computeResult();
@@ -1298,8 +1393,26 @@ function renderResult() {
       </div>
     </section>
 
+    <section class="section-card share-card">
+      <h2>🎨 結果を1枚の画像にして発信しよう</h2>
+      <ol class="share-steps">
+        <li>下のボタンでプロンプトをコピー</li>
+        <li>ChatGPTやGeminiなど、画像を作れるAIに貼って送る<br><small>自分の写真やアイコンも一緒に付けると、あなたが主役の絵になるよ。付けなければ「${esc(SHARE_ART[m.id].animal)}」が主役！</small></li>
+        <li>できた画像を保存して、投稿文と一緒にシェア</li>
+      </ol>
+      <button class="btn mint wide" id="copyPrompt" type="button">🎨 画像プロンプトをコピーする</button>
+      <div class="ai-links">
+        <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a>
+        <a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Geminiを開く</a>
+      </div>
+      <details class="prompt-fold">
+        <summary>▸ プロンプトの中身を見る</summary>
+        <pre id="promptText">${esc(buildImagePrompt(res))}</pre>
+      </details>
+      <button class="btn secondary wide" id="copyShare" type="button">📋 添える投稿文をコピー</button>
+    </section>
+
     <div class="cta-stack">
-      <button class="btn mint wide" id="copyShare" type="button">📋 結果をコピーしてチャットでシェアする</button>
       <button class="btn secondary wide" id="retryBtn" type="button">🔄 もう一回やってみる（資質を入れ替える）</button>
     </div>
 
@@ -1324,15 +1437,10 @@ function renderResult() {
     <footer>12/17 ゆるっと営業相談会｜ますまる × おけもん<br>※この診断はGallup公式テストではなく、自分の特性から無理のない営業スタイルを考えるためのオフ会用ワークです。</footer>
   </section>`;
 
-  $("copyShare").onclick = async () => {
+  $("copyPrompt").onclick = () => copyText(buildImagePrompt(res), "コピーしたよ！画像を作れるAIに貼ってね🎨");
+  $("copyShare").onclick = () => {
     const sfLine = res.activeSF.length ? `\n🌟 掛け合わせた資質：${res.activeSF.slice(0, 5).join("・")}` : "";
-    const text = `【売り込まない、わたし流営業スタイル診断】\n結果：${m.emoji} ${m.name}\n（${res.subLabel}）${sfLine}\n💬「${m.catch}」\n🐾 明日の一歩：${m.firstStep}\n#ゆるっと営業相談会`;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast("結果をコピーしたよ！そのままチャットに貼ってね😊");
-    } catch (e) {
-      showToast("コピーできなかったよ。画面をスクショしてシェアしてね！");
-    }
+    copyText(`【売り込まない、わたし流営業スタイル診断】\n結果：${m.emoji} ${m.name}\n（${res.subLabel}）${sfLine}\n💬${quoteCatch(m.catch)}\n🐾 明日の一歩：${m.firstStep}\n#ゆるっと営業相談会`, "投稿文をコピーしたよ！画像と一緒に貼ってね😊");
   };
 
   $("retryBtn").onclick = () => {
