@@ -635,87 +635,94 @@ const ALIASES = {
   "共感力": "共感性"
 };
 
-/* 全6タイプがちょうど6回ずつ出現（各タイプ最大18.0点）＆選択肢順を質問ごとにシャッフル配置 */
+/* 全8問が6択で、6タイプが毎問1回ずつ出る（各タイプ最大24点・同点時の条件も同じ）。並び順は問いごとに変える */
 const QUESTIONS = [
   {
-    q: "誰かから「ちょっと相談いい？」と言われたとき、つい最初にやっちゃうのは？",
+    q: "大人数の名刺交換会。会場に入った瞬間、もう帰りたい。さて、どうする？",
     opts: [
-      { label: "「それ、こうなったらめっちゃ面白くない！？」とワクワクする未来を語る", add: { storyteller: 3.0 } },
-      { label: "まず気持ちをじっくり聞いて「それ大変だったね」と受け止める", add: { partner: 3.0 } },
-      { label: "「じゃあまず今日これだけやってみよう！」と最初の一歩を一緒に決める", add: { booster: 3.0 } },
-      { label: "「つまり今ここで詰まってるんだね！」と状況を整理して見取り図を描く", add: { navigator: 3.0 } },
-      { label: "「それなら〇〇さんが詳しいよ！つなごうか？」と人や場を思い浮かべる", add: { hub: 3.0 } }
+      { label: "もらった名刺の紙とデザインを、じーっと見てしまう", add: { craftsman: 3.0 } },
+      { label: "「もう帰りたくないですか？」と隣の人を笑わせる", add: { storyteller: 3.0 } },
+      { label: "考える前に、いちばん近い人へ「はじめまして！」", add: { booster: 3.0 } },
+      { label: "壁ぎわに1人でいる人を見つけて、ずっと話しこむ", add: { partner: 3.0 } },
+      { label: "参加者リストを見て、話す人を3人にしぼる", add: { navigator: 3.0 } },
+      { label: "「緊張しますね…」と声をかけて、気づけば3人の輪になってる", add: { hub: 3.0 } }
     ]
   },
   {
-    q: "お客さまや友人から「ありがとう！」と言われたとき、いちばんニヤッとするのは？",
+    q: "友達と1泊旅行。気づいたら、あなたがやっているのは？",
     opts: [
-      { label: "「すごいクオリティ！ここまで丁寧に仕上げてくれたの！？」", add: { craftsman: 3.0 } },
-      { label: "「背中を押してもらえて、やっと動き出せたよ！」", add: { booster: 3.0 } },
-      { label: "「あなたといると楽しい！また次も会いたい！」", add: { hub: 3.0 } },
-      { label: "「あなたに話せてホッとした」「わかってくれて嬉しい！」", add: { partner: 3.0 } },
-      { label: "「モヤモヤがスッキリした！何すればいいか見えた！」", add: { navigator: 3.0 } }
+      { label: "「現地に知り合いいるから聞いてみる！」と連絡してる", add: { hub: 3.0 } },
+      { label: "行きたい場所を、地図と時間表にまとめてる", add: { navigator: 3.0 } },
+      { label: "「朝早いの苦手だったよね？」と確認してる", add: { partner: 3.0 } },
+      { label: "「宿だけ今とっちゃうね！」と、もう予約してる", add: { booster: 3.0 } },
+      { label: "「夜は星を見ながらアイスね！」と妄想を語ってる", add: { storyteller: 3.0 } },
+      { label: "部屋の写真を拡大して、細かい所まで見くらべてる", add: { craftsman: 3.0 } }
     ]
   },
   {
-    q: "営業や紹介で「うっ、これはちょっと苦手かも…」と感じるのはどれ？",
+    q: "「1軒、飛び込みで行ってきて」と言われた。インターホンの前で、あなたは？",
     opts: [
-      { label: "長々とおしゃべりするだけで、結局なにも決まらないこと", add: { booster: 3.0 } },
-      { label: "決まりきった台本どおりに話すこと。自分の熱量が出ない！", add: { storyteller: 3.0 } },
-      { label: "根拠や準備がふわっとしたまま、勢いだけで提案すること", add: { navigator: 3.0 } },
-      { label: "誰にでも同じテンプレで、一人ひとりに合わせずに売ること", add: { partner: 3.0 } },
-      { label: "自分が納得していないものを、雑な仕上がりのまま出すこと", add: { craftsman: 3.0 } }
+      { label: "怖くなる前に、もう押しちゃう", add: { booster: 3.0 } },
+      { label: "手ぶらはイヤ。見せる物を作ってから出直す", add: { craftsman: 3.0 } },
+      { label: "押す前に、そのお店のことをスマホで調べまくる", add: { navigator: 3.0 } },
+      { label: "「断られたら、今日の飲み会のネタにしよ…」と自分を励ます", add: { storyteller: 3.0 } },
+      { label: "お店の人を知ってる友達がいないか、先に探す", add: { hub: 3.0 } },
+      { label: "「お昼どきは迷惑かな…」と、出直す時間を考える", add: { partner: 3.0 } }
     ]
   },
   {
-    q: "自分のサービスを伝えるなら、どの場面がいちばん力を出しやすい？",
+    q: "友達が「AとB、どっちの服にしよう…」と、ずっと迷ってる。とっさに出るのは？",
     opts: [
-      { label: "オフ会や交流会で、わいわい話して仲良くなる場", add: { hub: 3.0 } },
-      { label: "自分が本気で作った作品や、実物を見てもらう場", add: { craftsman: 3.0 } },
-      { label: "体験会やデモで「これめっちゃ面白いでしょ！」と熱量を見せる場", add: { storyteller: 3.0 } },
-      { label: "1対1でお茶しながら、相手の話をじっくり聞く場", add: { partner: 3.0 } },
-      { label: "資料や図解・実例を見せながら、わかりやすく説明する場", add: { navigator: 3.0 } }
+      { label: "「どんな日に着たいの？」と聞く", add: { partner: 3.0 } },
+      { label: "「服にくわしい子がいる！写真送って聞こう」", add: { hub: 3.0 } },
+      { label: "「Aで海辺のカフェにいるの、最高じゃない？」", add: { storyteller: 3.0 } },
+      { label: "「値段と洗いやすさと着回しで比べると…」", add: { navigator: 3.0 } },
+      { label: "生地をさわって「こっちのほうが長く着られそう」", add: { craftsman: 3.0 } },
+      { label: "「まず着よ！試着室あいてるよ！」", add: { booster: 3.0 } }
     ]
   },
   {
-    q: "相手が「うーん、ちょっと高いかも…」と迷っていたら、どう動く？",
+    q: "自己紹介で「で、何屋さんなんですか？」と聞かれて、うっ…。とっさに出るのは？",
     opts: [
-      { label: "「まずは小さいお試しから、1回だけ一緒にやってみませんか？」とハードルを下げる", add: { booster: 3.0 } },
-      { label: "「これを手に入れたら、こんな毎日が待ってますよ！」と未来の絵を一緒に見る", add: { storyteller: 3.0 } },
-      { label: "「何が一番不安ですか？時期？ご家族？」と引っかかりを一緒に探る", add: { partner: 3.0 } },
-      { label: "「自分でやると○時間かかるので、これだけお得になります」と納得材料を出す", add: { navigator: 3.0 } },
-      { label: "「実際にこれだけの仕上がりになります」と具体的な見本や実例を見せる", add: { craftsman: 3.0 } }
+      { label: "「最近これにハマってて！」と、別の話で盛り上がる", add: { storyteller: 3.0 } },
+      { label: "「〇〇さんは何を？」と、相手の話を聞く側に回る", add: { partner: 3.0 } },
+      { label: "「見てもらうほうが早いです」と写真を出す", add: { craftsman: 3.0 } },
+      { label: "自分の話はすぐ終わり、「あそこの〇〇さんがすごくて！」と紹介になる", add: { hub: 3.0 } },
+      { label: "「肩書きはまだなくて。とりあえず今、これ試してます！」", add: { booster: 3.0 } },
+      { label: "「ざっくり言うと、3つあって…」と分けて話す", add: { navigator: 3.0 } }
     ]
   },
   {
-    q: "SNSや発信、人へのシェアで「これなら無理なく続けられそう！」と思うのは？",
+    q: "楽しかったオフ会の帰り道。スマホで何してる？",
     opts: [
-      { label: "人を紹介したり、イベントレポや「この人素敵！」を広めること", add: { hub: 3.0 } },
-      { label: "「こんなこと試してみたら面白かったよ！」と自分の実験や楽しさをシェア", add: { storyteller: 3.0 } },
-      { label: "こだわり抜いた制作物・ビフォーアフター・実例を見せる", add: { craftsman: 3.0 } },
-      { label: "「今週これ挑戦します！一緒にやる人！」と行動やチャレンジを実況する", add: { booster: 3.0 } },
-      { label: "丁寧な解説や、誰かの疑問がスッと解けるまとめ記事・図解", add: { navigator: 3.0 } }
+      { label: "忘れないうちに、今日の話を箇条書きにしてる", add: { navigator: 3.0 } },
+      { label: "教えてもらったアプリを、電車でもう試してる", add: { booster: 3.0 } },
+      { label: "「あの2人、気が合いそう」と、紹介する文を書いてる", add: { hub: 3.0 } },
+      { label: "撮った写真の明るさを、納得いくまで直してる", add: { craftsman: 3.0 } },
+      { label: "元気がなかった人に「大丈夫だった？」と送ってる", add: { partner: 3.0 } },
+      { label: "いちばん笑った話を、もう誰かに送ってる", add: { storyteller: 3.0 } }
     ]
   },
   {
-    q: "仕事をお願いされたとき、あなたが一番燃える瞬間は？",
+    q: "「それ、おいくらですか？」と聞かれて、心臓がバクバク。ついやりそうなのは？",
     opts: [
-      { label: "面白い仲間が集まって、いろんなご縁がつながっていくとき", add: { hub: 3.0 } },
-      { label: "細部まで磨いて「これ、最高の出来じゃん…！」と手応えを感じたとき", add: { craftsman: 3.0 } },
-      { label: "「この人のために、ぴったりの提案を考え抜きたい！」と思ったとき", add: { partner: 3.0 } },
-      { label: "ゴールと締切が決まって、どんどん形になって前に進んでいくとき", add: { booster: 3.0 } },
-      { label: "「これ実現したらワクワクするね！」と相手と未来を描いているとき", add: { storyteller: 3.0 } }
+      { label: "「無理しないでくださいね」と、相手のお財布を心配する", add: { partner: 3.0 } },
+      { label: "「〇〇さんのお友達だし…」と、身内価格にしちゃう", add: { hub: 3.0 } },
+      { label: "楽しく話しすぎて、値段を言わないまま終わる", add: { storyteller: 3.0 } },
+      { label: "聞かれてもいない内訳まで、ていねいに説明する", add: { navigator: 3.0 } },
+      { label: "「まだ直したい所があって…」と、出来の言い訳をする", add: { craftsman: 3.0 } },
+      { label: "「じゃあ今回はお試しで！」と、その場で決めちゃう", add: { booster: 3.0 } }
     ]
   },
   {
-    q: "もし明日「新しい仕事につながる1アクション」をするなら、どれが一番気が楽？",
+    q: "友達のフリマ出品を手伝うことに。気づいたら夢中になってたのは？",
     opts: [
-      { label: "いつもの場じゃない交流会やチャットに顔を出して、新しい人と話す", add: { hub: 3.0 } },
-      { label: "「まず30分お試し相談やってみる！」と小さく募集を出してみる", add: { booster: 3.0 } },
-      { label: "最近ワクワクして試したことを「こんな未来が叶うよ」とシェアする", add: { storyteller: 3.0 } },
-      { label: "自分の得意技が伝わるサンプルを1つ、とびきり可愛く・美しく作る", add: { craftsman: 3.0 } },
-      { label: "1枚の実例シートや「よくある悩み解決メモ」を整えて見せる", add: { navigator: 3.0 } },
-      { label: "仲のいい1人に「最近どう？」と連絡して、じっくり近況を聞く", add: { partner: 3.0 } }
+      { label: "商品の説明文が、もう小さな物語になってる", add: { storyteller: 3.0 } },
+      { label: "「なんで手放すの？」と、思い出話を聞いてる", add: { partner: 3.0 } },
+      { label: "光の当たり方にこだわって、写真だけで1時間たってる", add: { craftsman: 3.0 } },
+      { label: "「これ欲しがってた人いる！」と、もう連絡してる", add: { hub: 3.0 } },
+      { label: "「まず出そ！」と、5分で出品ボタンを押してる", add: { booster: 3.0 } },
+      { label: "サイズ・買った時期・相場を、きれいに並べてる", add: { navigator: 3.0 } }
     ]
   }
 ];
@@ -729,11 +736,16 @@ const DOMAINS = [
 const domainMeta = d => DOMAINS.find(x => x.name === d) || DOMAINS[0];
 const traitByJa = Object.fromEntries(TRAITS.map(t => [t.ja, t]));
 
-const KEY = "okemon-masumaru-sales-quiz-v2";
+const KEY = "okemon-masumaru-sales-quiz-v3";
 let S = { view: "home", hasSF: null, sfText: "", sfList: [], qIdx: 0, answers: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || "null");
   if (saved) S = Object.assign(S, saved);
+  else {
+    // 質問を入れ替えたので前の回答は引き継がず、入力済みの資質だけ残す
+    const old = JSON.parse(localStorage.getItem("okemon-masumaru-sales-quiz-v2") || "null");
+    if (old && Array.isArray(old.sfList)) { S.hasSF = old.hasSF; S.sfText = old.sfText || ""; S.sfList = old.sfList; }
+  }
 } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1141,7 +1153,7 @@ function renderQuiz() {
     <div class="q-card">
       <div class="q-no">QUESTION ${S.qIdx + 1} / ${QUESTIONS.length}</div>
       <h2 class="q-title">${esc(q.q)}</h2>
-      <p style="font-size:13.5px;color:var(--sub)">正解・不正解はないよ！「これ近いな〜」を直感でタップしてね😊</p>
+      <p style="font-size:13.5px;color:var(--sub)">かっこいい答えより「うわ、これわたしだ🤣」を選んでね</p>
       <div class="opts">
         ${q.opts.map((o, i) => `
           <button class="opt ${picked === i ? "selected" : ""}" type="button" data-o="${i}">
@@ -1296,6 +1308,7 @@ function renderResult() {
   const topHints = m.hintIndexes.map((idx, pos) => ({ ...HINTS[idx], apply: m.hintApplies[pos] }));
   const sfCards = res.activeSF.slice(0, 5).map(ja => traitByJa[ja]).filter(Boolean);
   const hybrid = buildHybridMessage(res);
+  const myPicks = QUESTIONS.map((q, i) => q.opts[S.answers[i]]).filter(o => o && o.add[m.id]).map(o => o.label).slice(0, 3);
 
   $("app").innerHTML = `
   <section class="screen">
@@ -1319,6 +1332,14 @@ function renderResult() {
     <section class="hybrid-box">
       <h3>${esc(hybrid.title)}</h3>
       <p style="font-size:14.5px">${esc(hybrid.body)}</p>
+    </section>
+    ` : ""}
+
+    ${myPicks.length ? `
+    <section class="section-card">
+      <h2>🤣 あなた、もうやってました</h2>
+      <p style="font-size:14.5px">さっき選んだこのクセが、「${esc(m.short)}」のもとだよ。</p>
+      <ul class="bullet-list">${myPicks.map(x => `<li><b>✓</b><span>${esc(x)}</span></li>`).join("")}</ul>
     </section>
     ` : ""}
 
