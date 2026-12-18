@@ -417,6 +417,20 @@
     if (pvOff) return;
     const grid = $("gallery-grid");
     pvNow = null;
+    if (canHover && "IntersectionObserver" in window) {
+      // 2026-12-18：パソコンでも、画面に入ったカードは乗せなくても動く（プロの見本棚は全部のカードが動いていた）。本編を開いている間は止める
+      if (pvIO) pvIO.disconnect();
+      pvIO = new IntersectionObserver((ents) => ents.forEach((en) => {
+        const v = en.target;
+        if (en.intersectionRatio >= 0.5 && $("modal").hidden) {
+          if (!v.getAttribute("src")) v.src = v.dataset.src;
+          const p = v.play();
+          if (p && p.then) p.then(() => v.parentElement.classList.add("pv-on")).catch(() => {});
+        } else { v.pause(); }
+      }), { threshold: [0, 0.5] });
+      grid.querySelectorAll(".g-pv").forEach((v) => pvIO.observe(v));
+      return;
+    }
     if (canHover) {
       if (!grid.dataset.pv) {
         grid.dataset.pv = "1";
@@ -440,7 +454,7 @@
     }, { threshold: [0, 0.6, 0.8, 1] });
     grid.querySelectorAll(".g-pv").forEach((v) => pvIO.observe(v));
   }
-  const pvPauseAll = () => pvStop(pvNow);
+  const pvPauseAll = () => { pvStop(pvNow); document.querySelectorAll("#gallery-grid .g-pv").forEach((v) => v.pause()); };
   function renderWorld() {
     if (!worldItems.length) return;
     const W2 = window.MOTION_WORLD;
@@ -677,7 +691,7 @@
   $("tab-world").addEventListener("click", () => selectTab("world"));
   if (location.hash === "#world") { selectTab("world"); setTimeout(() => $("gallery").scrollIntoView({ block: "start" }), 300); }
 
-  const closeModal = () => { const v = $("modal-video"); v.pause(); v.removeAttribute("src"); v.load(); $("modal").hidden = true; };
+  const closeModal = () => { const v = $("modal-video"); v.pause(); v.removeAttribute("src"); v.load(); $("modal").hidden = true; watchPreviews(); };
   $("modal-close").addEventListener("click", closeModal);
   $("modal-close2").addEventListener("click", closeModal);
   $("modal-ref").addEventListener("click", () => { const i = modalIdx; closeModal(); useAsReference("ok", i); });

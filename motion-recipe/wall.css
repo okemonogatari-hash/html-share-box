@@ -1,0 +1,50 @@
+/* 入口の「動く壁」（2026-12-18）：開いた瞬間に9本が同時に動き、棚の幅が一目で分かる。
+ * 暗い上映室の帯。作品の上に文字を重ねるのは左下の小さな札だけ。 */
+.wall { background: #14110d; color: #fbf7f0; padding: clamp(22px, 4vw, 44px) clamp(14px, 3vw, 36px) clamp(26px, 4vw, 48px); }
+.wall-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.6fr); gap: clamp(20px, 3.4vw, 48px); align-items: center; }
+.wall-kicker { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #ffc75f; display: flex; align-items: center; gap: 8px; }
+.wall-kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #e4472f; animation: wall-rec 1.6s ease-in-out infinite; }
+@keyframes wall-rec { 50% { opacity: 0.25; } }
+.wall h2 { margin: 0; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.22; letter-spacing: 0.01em; font-weight: 900; }
+.wall h2 .wall-num { display: inline-block; font-size: 2.5em; line-height: 0.95; color: #e4472f; font-variant-numeric: tabular-nums; margin-right: 0.04em; vertical-align: -0.06em; }
+.wall h2 .wall-nb { white-space: nowrap; }
+.wall-lead { margin: 16px 0 0; font-size: clamp(15px, 1.35vw, 17px); line-height: 1.85; color: #e2d9c8; max-width: 26em; }
+.wall-lead b { color: #fff; background: linear-gradient(transparent 62%, rgba(228, 71, 47, 0.55) 62%); font-weight: 700; }
+.wall-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.wall-actions .btn { font-size: 15px; padding: 11px 20px; }
+.wall-actions .btn.ghost { color: #fbf7f0; border-color: rgba(251, 247, 240, 0.55); }
+.wall-actions .btn.ghost:hover { background: rgba(251, 247, 240, 0.1); }
+.wall-owner { margin: 18px 0 0; font-size: 13px; color: #b9ae9b; }
+.wall-owner a { color: #ffc75f; }
+
+.wall-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(5px, 0.7vw, 9px); }
+.wall-tile { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 9px; background: #221d17 center / cover no-repeat; color: #fff; text-decoration: none; outline-offset: 3px; animation: wall-in 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; animation-delay: calc(var(--i) * 70ms + 80ms); }
+@keyframes wall-in { from { transform: translateY(18px) scale(0.94); } } /* 動きが止まっても絵は見える向き（既定が見える側） */
+.wall-tile.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; border-radius: 13px; }
+.wall-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.wall-tile.on video { opacity: 1; }
+.wall-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 8, 6, 0.78), rgba(10, 8, 6, 0) 46%); pointer-events: none; }
+.wall-cap { position: absolute; z-index: 1; left: 9px; right: 9px; bottom: 7px; display: flex; align-items: baseline; gap: 7px; font-size: clamp(10.5px, 0.95vw, 13px); font-weight: 700; line-height: 1.35; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.wall-cap i { font-style: normal; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.82em; color: #ffc75f; letter-spacing: 0.04em; flex: none; }
+.wall-tile.big .wall-cap { left: 14px; bottom: 12px; font-size: clamp(13px, 1.3vw, 17px); }
+.wall-tile:hover video, .wall-tile:focus-visible video { transform: scale(1.06); }
+.wall-tile:hover { box-shadow: 0 0 0 2px #e4472f; }
+.wall-note { grid-column: 1 / -1; margin: 6px 0 0; font-size: 12px; color: #9d927f; text-align: right; }
+
+@media (max-width: 860px) {
+  .wall-in { grid-template-columns: 1fr; }
+  .wall-grid { order: -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall-tile:nth-child(n + 6) { display: none; }
+  .wall-note { display: none; }
+  .wall-tile.big { grid-row: auto; aspect-ratio: 16 / 9; }
+  .wall-grid { margin-bottom: 10px; }
+  .wall-lead { margin-top: 12px; }
+  .wall h2 { font-size: clamp(30px, 8.6vw, 46px); }
+  .wall-note { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-tile { animation: none; }
+  .wall-kicker::before { animation: none; }
+}
+/* 壁のすぐ下に来る代表作は「2つ目の見せ場」の大きさに */
+.wall + .featured-film { padding-top: 30px; }
