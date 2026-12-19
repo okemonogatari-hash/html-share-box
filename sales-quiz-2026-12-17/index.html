@@ -103,6 +103,37 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #end .kt,#more .kt{margin-top:2px;text-align:inherit}#more .kt{text-align:center}.kt span{display:inline-block;padding:2px 14px;border-radius:99px;background:#fff;color:#c24a38;font-weight:900;font-size:15px;box-shadow:0 2px 8px rgba(120,70,30,.12)}#end h2{white-space:nowrap}#more h2{text-wrap:balance}#more .ct{text-align:center;font-weight:900;font-size:19px;color:#4a3022;text-wrap:balance}#more .hi{font-weight:500}#more .sh{text-align:center;margin-top:20px}#more .sh .go{min-height:52px;padding:0 28px;font-size:17px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;z-index:99;padding:12px 20px;border-radius:99px;background:#4a3022;color:#fff;font-weight:900;font-size:15px;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:899px){#end h2{font-size:clamp(26px,8.2vw,38px)}#end .bt{gap:8px}#end .go{padding:0 18px}#end .sub{padding:0 14px}}
+
+#more .ft{display:block;width:min(100%,520px);height:auto;margin:0 auto 4px;animation:up .6s .15s backwards}
+#more .mb{margin-top:34px}
+#more .mh{display:flex;align-items:flex-end;gap:6px;padding-left:6px}
+#more .mh i{flex:none;width:132px;height:74px;background-size:132px 132px;background-repeat:no-repeat;background-position:50% 0;margin-bottom:-2px;position:relative;z-index:1}
+#more .mh p{position:relative;margin:0 0 14px;padding:9px 14px;border-radius:18px;background:#fff;font-weight:900;font-size:16px;line-height:1.45;color:#c24a38;box-shadow:0 3px 0 #f0dcc0;word-break:keep-all;overflow-wrap:anywhere}
+#more .mh p::before{content:"";position:absolute;left:-8px;bottom:12px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+#more .mc{padding:16px 16px 18px;border-radius:22px;background:#fff1d6;box-shadow:0 4px 0 #f0dcc0}
+#more .mc>:first-child{margin-top:0}
+#more .mc .rk{background:#fff}
+#more .hot .mc{background:#ffd874}
+#more .kyo{font-weight:900;font-size:17px}
+#more .aru{position:relative;margin-top:44px;font-size:15px;letter-spacing:-.02em}
+#more .aru b{padding-right:84px;font-size:16px;word-break:keep-all}
+#more .aru img{position:absolute;right:6px;top:-48px;width:86px;height:86px;object-fit:contain;animation:bob 2.6s ease-in-out infinite}
+#more li{position:relative;border-radius:18px}
+#more ol li{padding-left:52px}
+#more ol em{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#d24f3c;color:#fff;font-style:normal;font-weight:900;text-align:center;line-height:30px}
+#more .deru{text-align:center}
+#more .deru b{display:inline-block;padding:6px 16px;border-radius:99px;background:#fff;color:#c24a38;font-size:17px}
+#more .sf li{background:none;padding:0}
+#more .sf li>b{color:#8a6a55;font-size:14px}
+#more .sf div{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
+#more .sf img{flex:none;width:54px;height:54px;object-fit:contain}
+#more .sf q{quotes:none;position:relative;flex:1;padding:11px 14px;border-radius:18px 18px 18px 4px;background:#fff;line-height:1.65}
+#more .ni{display:flex;align-items:center;gap:10px}
+#more .ni img{flex:none;width:96px;height:96px;object-fit:contain}
+#more .ni b{display:block;font-size:21px;color:#c24a38}
+#more .ni small{color:#8a6a55;font-weight:900}
+#more .ni span{font-weight:900}
+@media(prefers-reduced-motion:reduce){#more .aru img,#more .ft{animation:none}}
 </style>
 <noscript>この診断は、JavaScriptをオンにすると遊べます。</noscript>
 <div id="app">
@@ -279,7 +310,7 @@ function ask(n){stop();qi=n;const q=TOI[n];st="q";["home","end"].forEach(x=>show
  const nx=TOI[n+1];if(nx)new Image().src=`a/r${nx.room}.webp`}
 /* 結果：10の灯りを数える（選んだ子3点・となりの子1点。同点は、あとに選んだほう） */
 function count(){const p={},l={};for(const k in GIFT)p[k]=0,l[k]=-1;ans.forEach((k,i)=>{p[k]+=3;p[NEXT[k]]+=1;l[k]=Math.max(l[k],i)});return Object.keys(p).sort((a,b)=>p[b]-p[a]||l[b]-l[a])}
-function reveal(){st="wait";const[a,b]=count(),c=KEKKA[a];$("opts").innerHTML="";show("ask",0);lamps();$("ani").src=`a/n_${a}.webp`;$("ani").alt=c.dobutsu;sugata("kazasu");acts.forEach(clearTimeout);kao("puku",false);say("ふむふむ…|わかって|きたよ！");swirl=3;$("mist").style.opacity=.97;thinkOf(null);items();fx("");homeAll();setPose("wait");
+function reveal(){st="wait";const[a,b]=count(),c=KEKKA[a];$("opts").innerHTML="";show("ask",0);lamps();$("ani").src=`a/n_${a}.webp`;new Image().src=`a/f_${a}.webp`;$("ani").alt=c.dobutsu;sugata("kazasu");acts.forEach(clearTimeout);kao("puku",false);say("ふむふむ…|わかって|きたよ！");swirl=3;$("mist").style.opacity=.97;thinkOf(null);items();fx("");homeAll();setPose("wait");
  $("end").innerHTML=`<small>あなたの営業タイプは</small><h2>${c.na}</h2><p class="kt"><span>${c.kata}</span></p><p class="hi">「${c.catch}」</p><dl><dt>決め手</dt><dd>${kime(a).at(-1).replace(/、/g,"、<wbr>")}</dd><dt>得意</dt><dd>${c.tokui}</dd><dt>合う人</dt><dd>${c.kyaku}</dd><dt>出すぎると</dt><dd>${c.ki}</dd></dl><div class="bt"><button class="go" id="yomu" type="button">売り方を見る</button><button class="sub" id="shr" type="button">シェア</button><button class="sub" id="again" type="button">もう一回</button></div>`;
  $("yomu").onclick=()=>more(a,b);$("shr").onclick=()=>share(a);$("again").onclick=()=>{ans=[];home()};acts.push(setTimeout(()=>kao("wow"),900));
  later(()=>{st="end";$("mist").style.opacity=0;room(10);$("moko").style.opacity=$("ms").style.opacity=0;for(const k of["g1","g2","g3","g4"])to(k,HOME[k][0],430,0);layout();show("end",1);layout();say("");$("ani").classList.add("on");sugata("banzai");feel("kira>laugh>laugh>tere",1500);items([["kurakka",110,170,150,"pop",.2],["kurakka",490,170,150,"pop",.4]]);swirl=3},1600)}
@@ -288,8 +319,8 @@ const SITE="https://okemonogatari-hash.github.io/html-share-box/sales-quiz-2026-
 const toast=t=>{let e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.append(e)}e.textContent=t;e.classList.add("on");clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove("on"),2400)};
 async function card(a){const c=KEKKA[a],v=document.createElement("canvas"),x=v.getContext("2d"),F=(w,s)=>x.font=`${w} ${s}px "Zen Maru Gothic",sans-serif`;v.width=1080;v.height=1350;
  try{await document.fonts.load('900 60px "Zen Maru Gothic"',c.na+c.catch+c.aru.join(""))}catch(e){}
- x.fillStyle="#fff4e4";x.fillRect(0,0,1080,1350);x.fillStyle="#ffe3c2";x.beginPath();x.arc(540,400,330,0,7);x.fill();
- const im=new Image();im.src=`a/n_${a}.webp`;try{await im.decode();x.drawImage(im,250,110,580,580)}catch(e){}
+ x.fillStyle="#fff4e4";x.fillRect(0,0,1080,1350);x.fillStyle="#ffe3c2";x.beginPath();x.roundRect(60,104,960,620,56);x.fill();
+ const im=new Image();im.src=`a/f_${a}.webp`;try{await im.decode();x.drawImage(im,90,100,900,600)}catch(e){}
  x.textAlign="center";x.fillStyle="#8a6a55";F(700,38);x.fillText("ますまるの営業相談室",540,78);F(900,44);x.fillText("わたしの営業タイプは",540,770);
  x.fillStyle="#d24f3c";let s=104;F(900,s);while(x.measureText(c.na).width>980)F(900,s-=4);x.fillText(c.na,540,880);
  F(900,38);const w=x.measureText(c.kata).width+64;x.fillStyle="#fff";x.beginPath();x.roundRect(540-w/2,912,w,62,31);x.fill();x.fillStyle="#c24a38";x.fillText(c.kata,540,957);
@@ -304,7 +335,18 @@ async function share(a){const c=KEKKA[a],text=`わたしの営業タイプは「
 
 const P_=(t)=>`<p>${t}</p>`;
 function more(a,b){const c=KEKKA[a],d=KEKKA[b];
- $("more").innerHTML=`<div><button class="cl" type="button" aria-label="とじる">×</button><img class="im" src="a/n_${a}.webp" alt="${c.dobutsu}"><p class="ey">あなたの営業タイプは</p><h2>${c.na}</h2><p class="kt"><span>${c.kata}</span></p><p class="ct">「${c.catch}」</p><p class="hi">${c.hitokoto}</p><div class="rk aru"><b>${c.na}あるある</b>${c.aru.map(t=>`<span>・${t}</span>`).join("")}</div><p class="sh"><button class="go" id="shr2" type="button">結果をシェアする</button></p><div class="rk"><b>決め手は、この答え</b>${kime(a).map(t=>`<span>・${t}</span>`).join("")}</div><div class="rk kyo"><b>まず今日、これをやってみて</b>${c.ippo}</div>${c.setsumei.map(P_).join("")}<h3>得意な売り方</h3><ol>${c.uru.map(([h,t])=>`<li><b>${h}</b>${t}</li>`).join("")}</ol><h3>得意が出すぎると</h3>${P_(c.tsumazuki)}<p class="rk"><b>こうすると楽</b>${c.raku}</p><h3>そのまま使えるひとこと</h3><ul>${["値段を聞かれたら","迷っている人に","「今回はいいです」と言われたら"].map((h,i)=>`<li><b>${h}</b>「${c.serifu[i].replace(/「/g,"『").replace(/」/g,"』")}」</li>`).join("")}</ul><h3>2番目に近いのは、${d.na}</h3><p><b>${d.kata}</b>「${d.catch}」</p>${P_(d.hitokoto)}<h3>12の営業タイプ</h3><div class="zu">${Object.keys(KEKKA).map(k=>`<div${k===a?' class="me"':""}><img src="a/n_${k}.webp" alt="" loading="lazy"><span>${KEKKA[k].na}</span></div>`).join("")}</div><p class="sh"><button class="go" id="shr3" type="button">結果をシェアする</button></p></div>`;
+ const M=(po,say,body,cls="")=>`<section class="mb ${cls}"><div class="mh"><i style="background-image:url(a/masu_${po}.webp)"></i><p>${say}</p></div><div class="mc">${body}</div></section>`,S_=t=>t.replace(/「/g,"『").replace(/」/g,"』");
+ $("more").innerHTML=`<div><button class="cl" type="button" aria-label="とじる">×</button><img class="ft" src="a/f_${a}.webp" alt="ますまるさんと${c.na}" width="1200" height="800"><p class="ey">あなたの営業タイプは</p><h2>${c.na}</h2><p class="kt"><span>${c.kata}</span></p><p class="ct">「${c.catch}」</p>`
+ +M("yubi",`${c.na}さんは、<wbr>こんな人だよ！`,`<p class="hi">${c.hitokoto}</p><div class="rk aru"><img src="a/n_${a}.webp" alt=""><b>${c.na}の<wbr>あるある</b>${c.aru.map(t=>`<span>・${t}</span>`).join("")}</div>`)
+ +`<p class="sh"><button class="go" id="shr2" type="button">結果をシェアする</button></p>`
+ +M("kazasu","決め手は、<wbr>この答えだったよ。",`<div class="rk">${kime(a).map(t=>`<span>・${t}</span>`).join("")}</div>`)
+ +M("banzai","まず今日、<wbr>これをやってみて！",`<p class="kyo">${c.ippo}</p>`,"hot")
+ +M("hoho","どうして<wbr>売れるかというとね…",c.setsumei.map(P_).join(""))
+ +M("kuchi","得意な売り方は、<wbr>この3つ！",`<ol>${c.uru.map(([h,t],i)=>`<li><em>${i+1}</em><b>${h}</b>${t}</li>`).join("")}</ol>`)
+ +M("kakae","得意が出すぎると…<wbr>こうなっちゃう！",`<p class="deru"><b>${c.ki}</b></p>${P_(c.tsumazuki)}<p class="rk"><b>こうすると楽</b>${c.raku}</p>`)
+ +M("yubi","そのまま使える<wbr>ひとことも、どうぞ。",`<ul class="sf">${["値段を聞かれたら","迷っている人に","「今回はいいです」と言われたら"].map((h,i)=>`<li><b>${h}</b><div><img src="a/n_${a}.webp" alt="" loading="lazy"><q>${S_(c.serifu[i])}</q></div></li>`).join("")}</ul>`)
+ +M("hoho",`じつは、<wbr>${d.na}の顔もあるよ。`,`<div class="ni"><img src="a/n_${b}.webp" alt="" loading="lazy"><div><small>2番目に近いタイプ</small><b>${d.na}</b><span>「${d.catch}」</span></div></div>${P_(d.hitokoto)}`)
+ +`<h3>12の営業タイプ</h3><div class="zu">${Object.keys(KEKKA).map(k=>`<div${k===a?' class="me"':""}><img src="a/n_${k}.webp" alt="" loading="lazy"><span>${KEKKA[k].na}</span></div>`).join("")}</div><p class="sh"><button class="go" id="shr3" type="button">結果をシェアする</button></p></div>`;
  $("more").scrollTop=0;show("more",1);$("more").querySelector(".cl").onclick=()=>show("more",0);$("shr2").onclick=$("shr3").onclick=()=>share(a)}
 function home(){stop();ans=[];qi=0;st="home";say("");$("opts").innerHTML="";thinkOf(null);$("ani").classList.remove("on");$("moko").style.opacity=$("ms").style.opacity=1;room(1);act("wait");["ask","end","lamps","back"].forEach(x=>show(x,0));show("home",1);lean=0;sugata("tsutsumu");kao("niko",false);layout();restT=performance.now()}
 $("go").onclick=()=>{sugata("kazasu");ask(0)};$("back").onclick=()=>{stop();if(st==="q"&&inner)return ask(qi);if(st==="q"&&qi>0){ans.length=qi-1;return ask(qi-1)}home()};
