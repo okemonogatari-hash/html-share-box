@@ -34,5 +34,11 @@ window.CD = [
   {n:191, d:"2026-12-23", img:"assets/cd/191.webp"},
   {n:190, d:"2026-12-24", img:"assets/cd/190.webp"},
   {n:189, d:"2026-12-25", img:"assets/cd/189.webp"},
+  {n:188, d:"2026-12-26", img:"assets/cd/188.webp"},
+  {n:187, d:"2026-12-27", img:"assets/cd/187.webp"},
   {n:186, d:"2026-12-28", img:"assets/cd/186.webp"},
+  {n:185, d:"2026-12-29", img:"assets/cd/185.webp"},
+  {n:184, d:"2026-12-30", img:"assets/cd/184.webp"},
+  {n:183, d:"2026-12-31", img:"assets/cd/183.webp"},
+  {n:182, d:"2027-01-01", img:"assets/cd/182.webp"},
 ];
